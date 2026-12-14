@@ -17,16 +17,8 @@ if (toggle && nav) {
   });
 }
 
-// Portrait: show initials until public/photo.jpg exists
-const photo = document.querySelector<HTMLImageElement>('.photo');
-const markLoaded = (): void => photo?.closest('.photo-circle')?.classList.add('has-photo');
-if (photo) {
-  if (photo.complete && photo.naturalWidth > 0) markLoaded();
-  photo.addEventListener('load', markLoaded);
-}
-
 // Highlight the nav link for the section in view
-const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-links a:not(.btn)'));
+const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-links a:not(.nav-pill)'));
 const sections = links
   .map((link) => document.querySelector<HTMLElement>(link.hash))
   .filter((section): section is HTMLElement => section !== null);

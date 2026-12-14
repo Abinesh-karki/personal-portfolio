@@ -40,6 +40,6 @@ npm run build
 
 Edit `index.html` to update page content and `src/styles.css` for visual changes.
 
-The hero portrait is `public/photo.webp` (a square cut-out with a transparent background, shown in black and white) and the About photo is `public/about.webp`. If the portrait is missing, the circle shows initials.
+The hero portrait is `public/photo.webp` (a square cut-out with a transparent background) and the About photo is `public/about.webp`.
 
-The design is based on the [Personal website | Portfolio](https://www.figma.com/community/file/1351551318943737601/personal-website-portfolio) Figma community file by Mahmood Fazile, licensed CC BY 4.0. Keep the credit in the footer.
+The layout is based on the [Portfolio - Tomasz Gajda](https://www.figma.com/community/file/897605510384968096/portfolio-tomasz-gajda) Figma community file, licensed CC BY 4.0. Keep the credit in the footer.

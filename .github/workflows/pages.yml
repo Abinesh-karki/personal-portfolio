@@ -18,16 +18,15 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v6
-      - name: Set up Rust and WebAssembly target
-        uses: dtolnay/rust-toolchain@stable
+      - name: Set up Node
+        uses: actions/setup-node@v6
         with:
-          targets: wasm32-unknown-unknown
-      - name: Install Trunk
-        run: cargo install --locked trunk
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
       - name: Build the portfolio
-        run: trunk build --release
-      - name: Add custom domain file
-        run: cp CNAME dist/CNAME
+        run: npm run build
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:

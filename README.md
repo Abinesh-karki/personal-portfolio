@@ -1,16 +1,16 @@
 # Abinesh Karki Portfolio
 
-A responsive portfolio written in Rust with Yew and compiled to WebAssembly for the browser.
+A responsive portfolio built with TypeScript and Vite.
 
 ## Host it on GitHub Pages
 
-The workflow in `.github/workflows/pages.yml` builds the Rust app with Trunk and publishes it to GitHub Pages on every push to `main`.
+The workflow in `.github/workflows/pages.yml` builds the site with Vite and publishes it to GitHub Pages on every push to `main`.
 
 One-time setup: on GitHub open this repository's **Settings → Pages** and set **Source** to **GitHub Actions**. The next push to `main` (or a manual run from the Actions tab) publishes the site.
 
 ## Connect the custom domain
 
-The repository contains a `CNAME` file for `abineshkarki.com.np`. In **Settings → Pages**, set the custom domain to `abineshkarki.com.np` and save it.
+The repository contains a `public/CNAME` file for `abineshkarki.com.np`. In **Settings → Pages**, set the custom domain to `abineshkarki.com.np` and save it.
 
 GitHub Pages needs DNS records for the domain. If your current DNS provider lets you create records, add the four GitHub Pages `A` records for the apex domain (`@`):
 
@@ -25,18 +25,17 @@ The .np portal's DNS setting is for nameservers. If it does not let you add `A` 
 
 ## Local development
 
-Requirements: Rust 1.84 or newer, the `wasm32-unknown-unknown` target, and Trunk.
+Requirements: Node.js 22 or newer.
 
 ```powershell
-rustup target add wasm32-unknown-unknown
-cargo install --locked trunk
-trunk serve
+npm install
+npm run dev
 ```
 
 Build the publishable files into `dist` with:
 
 ```powershell
-trunk build --release
+npm run build
 ```
 
-Edit `src/main.rs` to update page content and `styles.css` for visual changes. The design rules (one accent colour, text no smaller than 12px, spacing on a 4px grid, no glows or decorative blobs) follow [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, CC BY 4.0. Kagajapatra is labeled in development and described from the project proposal.
+Edit `index.html` to update page content and `src/styles.css` for visual changes. The design rules (one accent colour, text no smaller than 12px, spacing on a 4px grid, no glows or decorative blobs) follow [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, CC BY 4.0. Kagajapatra is labeled in development and described from the project proposal.

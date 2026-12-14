@@ -40,6 +40,6 @@ npm run build
 
 Edit `index.html` to update page content and `src/styles.css` for visual changes.
 
-To show your portrait in the hero, add a photo as `public/photo.jpg` (a portrait crop works best; it is shown in black and white). Until then the circle shows your initials.
+The hero portrait is `public/photo.webp` (a square cut-out with a transparent background, shown in black and white) and the About photo is `public/about.webp`. If the portrait is missing, the circle shows initials.
 
 The design is based on the [Personal website | Portfolio](https://www.figma.com/community/file/1351551318943737601/personal-website-portfolio) Figma community file by Mahmood Fazile, licensed CC BY 4.0. Keep the credit in the footer.

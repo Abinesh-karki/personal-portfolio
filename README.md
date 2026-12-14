@@ -38,4 +38,8 @@ Build the publishable files into `dist` with:
 npm run build
 ```
 
-Edit `index.html` to update page content and `src/styles.css` for visual changes. The design rules (one accent colour, text no smaller than 12px, spacing on a 4px grid, no glows or decorative blobs) follow [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, CC BY 4.0. Kagajapatra is labeled in development and described from the project proposal.
+Edit `index.html` to update page content and `src/styles.css` for visual changes.
+
+The hero portrait is `public/photo.webp` (a square cut-out with a transparent background) and the About photo is `public/about.webp`.
+
+The layout is based on the [Portfolio - Tomasz Gajda](https://www.figma.com/community/file/897605510384968096/portfolio-tomasz-gajda) Figma community file, licensed CC BY 4.0. Keep the credit in the footer.

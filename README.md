@@ -38,10 +38,10 @@ Build the publishable files into `dist` with:
 npm run build
 ```
 
-Each page has its own folder (`experience/`, `skills/`, `portfolio/`, `contact/`) with an `index.html`; the home page (hero and About me) is the root `index.html`. The shared header and footer live in `src/partials/` and are inserted at build time by `vite.config.ts`. Visual changes go in `src/styles.css`. Add any new page to `vite.config.ts` and `public/sitemap.xml`.
+The whole site is one scrolling page in the root `index.html` (hero, About me, Experience, Skills, Working on, Projects, Contact); nav links scroll to each section. The old `experience/`, `skills/`, `portfolio/` and `contact/` folders are small redirect pages so old links land on the matching section. The shared header and footer live in `src/partials/` and are inserted at build time by `vite.config.ts`. Visual changes go in `src/styles.css`; skill logos are from [Simple Icons](https://simpleicons.org/) (CC0).
 
-The hero portrait is `public/photo.webp` (a square cut-out with a transparent background) and the About photo is `public/about.webp`.
+The hero portrait is `public/photo.webp` (the mountain photo) and the About photo is `public/about.webp`. The link preview image is `public/og-mountain.jpg` (1200×630).
 
 ## Credits
 
-The layout is based on [Portfolio - Tomasz Gajda](https://www.figma.com/community/file/897605510384968096/portfolio-tomasz-gajda) on Figma Community, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The design was adapted with new content, photos and extra pages. The same credit is kept as an HTML comment in the footer of every page (`src/partials/footer.html`); keep both.
+The layout is based on [Portfolio - Tomasz Gajda](https://www.figma.com/community/file/897605510384968096/portfolio-tomasz-gajda) on Figma Community, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The design was adapted with new content, photos and extra sections. The same credit is kept as an HTML comment in the footer of every page (`src/partials/footer.html`); keep both.

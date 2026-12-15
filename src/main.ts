@@ -17,22 +17,12 @@ if (toggle && nav) {
   });
 }
 
-// Highlight the nav link for the section in view
-const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-links a:not(.nav-pill)'));
-const sections = links
-  .map((link) => document.querySelector<HTMLElement>(link.hash))
-  .filter((section): section is HTMLElement => section !== null);
-
-const observer = new IntersectionObserver(
-  (entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      links.forEach((link) => link.classList.toggle('active', link.hash === `#${entry.target.id}`));
-    }
-  },
-  { rootMargin: '-45% 0px -50% 0px' },
-);
-sections.forEach((section) => observer.observe(section));
+// Old one-page links like /#experience now live on their own pages
+const movedSections = ['experience', 'skills', 'portfolio', 'contact'];
+const legacyHash = window.location.hash.slice(1);
+if (window.location.pathname === '/' && movedSections.includes(legacyHash)) {
+  window.location.replace(`/${legacyHash}/`);
+}
 
 const year = document.getElementById('year');
 if (year) year.textContent = String(new Date().getFullYear());

@@ -55,21 +55,7 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header">
-      <a class="logo" href="#home" aria-label="Abinesh Karki, home">
-        <svg viewBox="0 0 52 40" aria-hidden="true"><path d="M4 36 16 4l12 32M9 24h14" /><path d="M35 4v32M48 4 35 21l13 15" /></svg>
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
-        <span></span><span></span><span></span><span class="sr-only">Toggle menu</span>
-      </button>
-      <nav id="main-nav" class="nav-links" aria-label="Main navigation">
-        <a href="#about">About me</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#portfolio">Portfolio</a>
-        <a href="#contact" class="nav-pill">Contact me</a>
-      </nav>
-    </header>
+    <!-- include:header -->
 
     <main id="main">
       <section class="hero" id="home">
@@ -98,13 +84,12 @@
           <img class="hero-photo" src="/photo.webp" alt="Portrait of Abinesh Karki" width="900" height="900" fetchpriority="high">
         </div>
       </section>
-
       <section class="section section-light" id="about">
         <div class="container narrow">
           <h2 class="boxed-title">About me</h2>
           <p class="lead">I’m an aspiring security practitioner who enjoys exploring the space where software, privacy and real people meet. I learn by designing, building and testing practical projects.</p>
           <p class="lead">My current focus is Kagajapatra: a proposal and prototype exploring consent-based KYC and secure document storage for Nepal. The goal is to give people clearer control over when their identity information is shared.</p>
-          <a class="text-cta" href="#portfolio">Explore</a>
+          <a class="text-cta" href="/portfolio/">Explore</a>
         </div>
 
         <div class="container about-split">
@@ -118,136 +103,8 @@
           </div>
         </div>
       </section>
-
-      <section class="section section-dark" id="experience">
-        <div class="container">
-          <h2 class="boxed-title boxed-title-light">Experience</h2>
-          <ol class="timeline">
-            <li class="job">
-              <div class="job-when"><span>Aug 2026 – Present</span><span class="job-type">Internship</span></div>
-              <div class="job-body">
-                <h3>Intern</h3>
-                <p class="job-org">Nepal Realistic Solution Pvt. Ltd</p>
-                <p>Supporting the implementation and maintenance of Information Security Management System (ISMS) activities in line with ISO standards. Reviewing security standards, policies, controls and compliance requirements, and helping with documentation, evidence collection, risk activities and compliance monitoring. Building practical knowledge of ISO/IEC 27001 and ISO/IEC 42001.</p>
-              </div>
-            </li>
-            <li class="job">
-              <div class="job-when"><span>Aug 2025 – Jan 2026</span></div>
-              <div class="job-body">
-                <h3>Information Technology Support Specialist</h3>
-                <p class="job-org">Global College of Social Science and Technology</p>
-                <p>Managed the online admission form and digital application pipeline. Supported staff and students with hardware, software and local network issues, and ran technical awareness sessions for staff.</p>
-              </div>
-            </li>
-            <li class="job">
-              <div class="job-when"><span>Jan 2024 – Mar 2024</span></div>
-              <div class="job-body">
-                <h3>Counselor</h3>
-                <p class="job-org">Uniglobe SS/College</p>
-                <p>Guided students through academic and application processes, answered queries from students, staff and stakeholders, and ran awareness sessions.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="section section-light section-skills" id="skills">
-        <div class="container">
-          <h2 class="boxed-title">Skills</h2>
-          <p class="section-sub">What I study, practise and use</p>
-          <ul class="skills-grid">
-            <li><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>Privacy engineering</li>
-            <li><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>Application security</li>
-            <li><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m10.85 12.15 8.15-8.150M18 5l2 2M15 8l2 2"/></svg></span>Encryption</li>
-            <li><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span>Web development</li>
-            <li><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg></span>React</li>
-            <li><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10h6M10 10v7M15 17h3"/></svg></span>JavaScript &amp; TypeScript</li>
-            <li><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c-4 0-4 2-4 3v2h4v1H6c-2 0-3 1.5-3 4s1 4 3 4h2v-3c0-1.5 1-2.5 2.5-2.5h3c1.5 0 2.5-1 2.5-2.5V6c0-1-1-3-4-3z"/><path d="M12 21c4 0 4-2 4-3v-2h-4v-1h6c2 0 3-1.5 3-4s-1-4-3-4h-2v3c0 1.5-1 2.5-2.5 2.5h-3C9 12.5 8 13.5 8 15v3c0 1 1 3 4 3z"/></svg></span>Python</li>
-            <li><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 10h11v5a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M9 3c0 1.5 1.5 1.5 1.5 3M13 3c0 1.5 1.5 1.5 1.5 3"/></svg></span>Java</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="section section-dark" id="portfolio">
-        <div class="container">
-          <h2 class="boxed-title boxed-title-light">Portfolio</h2>
-          <article class="project">
-            <div class="project-visual">
-              <div class="vault-window">
-                <div class="window-bar"><span></span><span></span><span></span><b>kagajapatra / vault</b></div>
-                <div class="vault-main">
-                  <div class="vault-heading"><span>My documents</span><small>Encrypted</small></div>
-                  <div class="doc-row"><b>Citizenship document</b><small>Encrypted · private</small></div>
-                  <div class="doc-row"><b>KYC verification</b><small>Consent required</small></div>
-                  <div class="access-request">
-                    <span>Sample Bank Ltd. requests access</span>
-                    <span class="access-actions"><i>Decline</i><i class="allow">Allow 24 h</i></span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="project-info">
-              <p class="project-status">In development</p>
-              <h3>Kagajapatra</h3>
-              <p class="project-subtitle">Consent-based central KYC and secure document vault</p>
-              <p>A Nepal-focused project exploring a safer way to verify identity once and share it with banks or organizations only with a person’s consent. The proposal centers on browser-side encryption, time-limited sharing, signed verification and an access history.</p>
-              <ul class="tags"><li>Privacy engineering</li><li>React (proposal stack)</li><li>Django REST</li><li>Application security</li></ul>
-              <div class="project-actions">
-                <a class="btn btn-light" href="https://kagajapatra.com/" target="_blank" rel="noopener noreferrer">Visit project</a>
-                <a class="btn btn-ghost" href="https://github.com/Abinesh-karki" target="_blank" rel="noopener noreferrer">View GitHub</a>
-              </div>
-              <p class="note">Academic prototype. Not connected to real bank or government systems, and testing uses fictional data.</p>
-            </div>
-          </article>
-
-          <h3 class="more-title">More projects</h3>
-          <div class="more-grid">
-            <article class="mini-project">
-              <p class="mini-lang">JavaScript · Node.js</p>
-              <h4>The Breakroom</h4>
-              <p>QR ordering and billing for a cafe. Staff take orders at the counter, mark bills as paid by QR, cash or pay later, edit the menu and prices, and print table QR codes. Every order is logged to an Excel sheet with daily and monthly totals.</p>
-              <a class="mini-link" href="https://github.com/Abinesh-karki/Break-Room" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
-            </article>
-            <article class="mini-project">
-              <p class="mini-lang">Python</p>
-              <h4>Skin Care Sales Management</h4>
-              <p>A command-line sales and stock system for a skincare wholesaler. It processes sales and supplier restocks, writes itemized invoices with discounts and VAT, and keeps inventory in a text-file database.</p>
-              <a class="mini-link" href="https://github.com/Abinesh-karki/Skin-Care-Sales-Management-System" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
-            </article>
-            <article class="mini-project">
-              <p class="mini-lang">Java · Swing</p>
-              <h4>Gym Management System</h4>
-              <p>A desktop app for gym admins to register members on regular or premium plans, track payments and contact details, and save the roster to a readable text file with an in-app viewer.</p>
-              <a class="mini-link" href="https://github.com/Abinesh-karki/Java-Gym-Management-System" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
-            </article>
-          </div>
-          <div class="more-cta"><a class="btn btn-ghost" href="https://github.com/Abinesh-karki?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories on GitHub</a></div>
-        </div>
-      </section>
-
-      <section class="section section-light" id="contact">
-        <div class="container narrow">
-          <h2 class="boxed-title">Contact</h2>
-          <p class="lead">Have a project, idea or opportunity in security or privacy? I’d be glad to connect.</p>
-          <div class="contact-actions">
-            <a class="btn btn-dark" href="https://www.linkedin.com/in/abinesh-karki-27a807218/" target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a>
-            <a class="btn btn-outline-dark" href="https://github.com/Abinesh-karki" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </div>
-        </div>
-      </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <a class="back-top" href="#home">Back to top <span aria-hidden="true">↑</span></a>
-        <ul class="footer-links" aria-label="Social links">
-          <li><a href="https://github.com/Abinesh-karki" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/abinesh-karki-27a807218/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-          <li><a href="https://www.instagram.com/abinesh.karki/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-          <li><a href="https://kagajapatra.com/" target="_blank" rel="noopener noreferrer">Kagajapatra</a></li>
-        </ul>
-        <p class="footer-note">© <span id="year">2026</span> Abinesh Karki. Layout based on “Portfolio - Tomasz Gajda” on Figma Community, CC BY 4.0</p>
-      </div>
-    </footer>
+    <!-- include:footer -->
   </body>
 </html>

@@ -4,6 +4,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Rebuild every 6 hours so the Projects list follows the public GitHub repos
+  # (new repos appear, deleted or hidden ones disappear) without a push.
+  schedule:
+    - cron: '17 */6 * * *'
+  # Lets another repo or script ask for a rebuild right away.
+  repository_dispatch:
+    types: [refresh-projects]
 
 permissions:
   contents: read
@@ -27,6 +34,8 @@ jobs:
         run: npm ci
       - name: Build the portfolio
         run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:

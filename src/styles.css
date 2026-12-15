@@ -282,6 +282,8 @@ svg.line { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: 
 .project-links svg { width: 20px; height: 20px; }
 .live-dot { width: 10px; height: 10px; border-radius: 50%; background: #d43c3c; box-shadow: 0 0 0 4px rgba(212, 60, 60, .2); }
 
+.contact-email { display: inline-block; margin-top: 32px; font-size: clamp(20px, 4vw, 28px); font-weight: 700; border-bottom: 3px solid var(--ink); overflow-wrap: anywhere; }
+.contact-email:hover { color: var(--ink-2); border-color: var(--ink-2); }
 .contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 40px; }
 
 /* Footer */

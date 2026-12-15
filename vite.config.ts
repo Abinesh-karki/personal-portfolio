@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 
-const pages = ['about', 'experience', 'skills', 'portfolio', 'contact'];
+const pages = ['experience', 'skills', 'portfolio', 'contact'];
 const partial = (name: string): string => readFileSync(resolve(import.meta.dirname, `src/partials/${name}.html`), 'utf8');
 
 // Inserts the shared header and footer into every page and marks the current nav link.

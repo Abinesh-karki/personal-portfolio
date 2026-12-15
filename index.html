@@ -84,36 +84,23 @@
           <img class="hero-photo" src="/photo.webp" alt="Portrait of Abinesh Karki" width="900" height="900" fetchpriority="high">
         </div>
       </section>
-      <section class="section section-light" aria-labelledby="explore-title">
-        <div class="container">
-          <h2 class="boxed-title" id="explore-title">Explore</h2>
-          <ul class="page-cards">
-            <li><a class="page-card" href="/about/">
-              <span class="page-card-num">01</span>
-              <span class="page-card-title">About me</span>
-              <span class="page-card-text">Who I am and how I design, build and test.</span>
-              <span class="page-card-arrow" aria-hidden="true">→</span>
-            </a></li>
-            <li><a class="page-card" href="/experience/">
-              <span class="page-card-num">02</span>
-              <span class="page-card-title">Experience</span>
-              <span class="page-card-text">ISMS internship, IT support and counselling.</span>
-              <span class="page-card-arrow" aria-hidden="true">→</span>
-            </a></li>
-            <li><a class="page-card" href="/skills/">
-              <span class="page-card-num">03</span>
-              <span class="page-card-title">Skills</span>
-              <span class="page-card-text">Security, privacy and the languages I use.</span>
-              <span class="page-card-arrow" aria-hidden="true">→</span>
-            </a></li>
-            <li><a class="page-card" href="/portfolio/">
-              <span class="page-card-num">04</span>
-              <span class="page-card-title">Portfolio</span>
-              <span class="page-card-text">Kagajapatra and other projects on GitHub.</span>
-              <span class="page-card-arrow" aria-hidden="true">→</span>
-            </a></li>
-          </ul>
-          <div class="home-contact"><a class="btn btn-dark" href="/contact/">Contact me</a></div>
+      <section class="section section-light" id="about">
+        <div class="container narrow">
+          <h2 class="boxed-title">About me</h2>
+          <p class="lead">I’m an aspiring security practitioner who enjoys exploring the space where software, privacy and real people meet. I learn by designing, building and testing practical projects.</p>
+          <p class="lead">My current focus is Kagajapatra: a proposal and prototype exploring consent-based KYC and secure document storage for Nepal. The goal is to give people clearer control over when their identity information is shared.</p>
+          <a class="text-cta" href="/portfolio/">Explore</a>
+        </div>
+
+        <div class="container about-split">
+          <figure class="about-photo">
+            <img src="/about.webp" alt="Abinesh working on a laptop" width="900" height="1200" loading="lazy">
+          </figure>
+          <div class="about-facts">
+            <div class="fact"><h3>Design</h3><p>I start from how people will use a system, then decide what data it needs and who gets to see it.</p></div>
+            <div class="fact"><h3>Build</h3><p>I prototype with tools like React and Django REST, and this site is written in TypeScript.</p></div>
+            <div class="fact"><h3>Break</h3><p>Curious about how things break, I test my own projects and look for ways to make them safer.</p></div>
+          </div>
         </div>
       </section>
     </main>

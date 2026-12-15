@@ -18,7 +18,7 @@ if (toggle && nav) {
 }
 
 // Old one-page links like /#experience now live on their own pages
-const movedSections = ['about', 'experience', 'skills', 'portfolio', 'contact'];
+const movedSections = ['experience', 'skills', 'portfolio', 'contact'];
 const legacyHash = window.location.hash.slice(1);
 if (window.location.pathname === '/' && movedSections.includes(legacyHash)) {
   window.location.replace(`/${legacyHash}/`);

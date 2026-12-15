@@ -38,7 +38,7 @@ Build the publishable files into `dist` with:
 npm run build
 ```
 
-Each page has its own folder (`about/`, `experience/`, `skills/`, `portfolio/`, `contact/`) with an `index.html`; the home page is the root `index.html`. The shared header and footer live in `src/partials/` and are inserted at build time by `vite.config.ts`. Visual changes go in `src/styles.css`. Add any new page to `vite.config.ts` and `public/sitemap.xml`.
+Each page has its own folder (`experience/`, `skills/`, `portfolio/`, `contact/`) with an `index.html`; the home page (hero and About me) is the root `index.html`. The shared header and footer live in `src/partials/` and are inserted at build time by `vite.config.ts`. Visual changes go in `src/styles.css`. Add any new page to `vite.config.ts` and `public/sitemap.xml`.
 
 The hero portrait is `public/photo.webp` (a square cut-out with a transparent background) and the About photo is `public/about.webp`.
 

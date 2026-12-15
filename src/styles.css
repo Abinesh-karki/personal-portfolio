@@ -213,22 +213,6 @@ h1 { font-size: clamp(48px, 5.6vw, 80px); line-height: 1.1; font-weight: 700; le
 
 .contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 40px; }
 
-/* Home: links to each page */
-.page-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-.page-card {
-  height: 100%; display: flex; flex-direction: column; gap: 12px;
-  padding: 32px 28px; background: var(--light-2); border: 2px solid var(--ink);
-  box-shadow: 8px 8px 0 var(--ink);
-  transition: transform .16s var(--ease), box-shadow .16s var(--ease);
-}
-.page-card:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--ink); }
-.page-card:active { transform: translate(2px, 2px); box-shadow: 4px 4px 0 var(--ink); }
-.page-card-num { font-family: var(--font-ui); font-size: 13px; font-weight: 700; letter-spacing: .2em; color: var(--grey); }
-.page-card-title { font-size: 24px; font-weight: 800; line-height: 1.2; }
-.page-card-text { color: var(--ink-2); font-size: 16px; flex: 1; }
-.page-card-arrow { font-size: 22px; font-weight: 700; }
-.home-contact { display: flex; justify-content: center; margin-top: 64px; }
-
 /* Footer */
 .site-footer { background: var(--dark); color: var(--white); padding-block: 64px; }
 .footer-inner { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; }
@@ -252,7 +236,6 @@ h1 { font-size: clamp(48px, 5.6vw, 80px); line-height: 1.1; font-weight: 700; le
   .nav-links a:not(.nav-pill) { font-size: 20px; padding: 8px 0; }
   .nav-pill { margin-top: 12px; }
   .skills-grid { grid-template-columns: repeat(2, 1fr); }
-  .page-cards { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 860px) {
@@ -281,10 +264,6 @@ h1 { font-size: clamp(48px, 5.6vw, 80px); line-height: 1.1; font-weight: 700; le
   .more-title { margin-top: 72px; }
   .page-first { padding-top: 64px; }
   .subpage .site-header { padding-block: 16px; }
-}
-
-@media (max-width: 600px) {
-  .page-cards { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 480px) {

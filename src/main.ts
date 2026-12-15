@@ -83,10 +83,11 @@ if ('IntersectionObserver' in window) {
   bars.forEach((bar) => bar.classList.add('in-view'));
 }
 
-// Contact form. With a Web3Forms access key the message is sent from the page;
-// without one (or if sending fails) a pre-filled Gmail draft opens instead,
-// because mailto: links often don't open Gmail on a PC.
-const WEB3FORMS_KEY = '';
+// Contact form. Messages are sent from the page through Web3Forms (this access
+// key is public by design and only delivers to Abinesh's inbox). If sending fails
+// or takes too long, a pre-filled Gmail draft is offered instead, because mailto:
+// links often don't open Gmail on a PC.
+const WEB3FORMS_KEY = '8cee1bcf-f067-414b-8eec-c0b58cbcce7a';
 const OWNER_EMAIL = 'abineshkarki5@gmail.com';
 const form = document.querySelector<HTMLFormElement>('.contact-form');
 
@@ -120,19 +121,15 @@ if (form) {
     const data = new FormData(form);
     if (data.get('botcheck')) return;
 
-    if (!WEB3FORMS_KEY) {
-      window.open(gmailLink(data), '_blank', 'noopener');
-      showFallback(data, 'Your message is ready in a new Gmail tab. If it didn’t open: ');
-      return;
-    }
-
     if (button) button.disabled = true;
     if (status) status.textContent = 'Sending…';
     const timeout = new AbortController();
-    const timer = window.setTimeout(() => timeout.abort(), 12000);
+    const timer = window.setTimeout(() => timeout.abort(), 15000);
     try {
+      data.delete('botcheck');
       data.append('access_key', WEB3FORMS_KEY);
       data.append('subject', 'New message from abineshkarki.com.np');
+      data.append('from_name', 'abineshkarki.com.np');
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { Accept: 'application/json' },
@@ -140,7 +137,7 @@ if (form) {
         signal: timeout.signal,
       });
       const result = (await response.json().catch(() => ({}))) as { success?: boolean };
-      if (!response.ok || !result.success) throw new Error('send failed');
+      if (!response.ok || result.success !== true) throw new Error('send failed');
       form.reset();
       if (status) status.textContent = 'Thanks! Your message was sent. I’ll reply by email soon.';
     } catch {

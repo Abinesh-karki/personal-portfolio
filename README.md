@@ -40,7 +40,7 @@ npm run build
 
 The whole site is one scrolling page in the root `index.html` (hero, About me, Experience, Skills, Working on, Projects, Contact); nav links scroll to each section. The old `experience/`, `skills/`, `portfolio/` and `contact/` folders are small redirect pages so old links land on the matching section. The shared header and footer live in `src/partials/` and are inserted at build time by `vite.config.ts`. Visual changes go in `src/styles.css`; skill logos are from [Simple Icons](https://simpleicons.org/) (CC0).
 
-The hero portrait is `public/photo.webp` (a square cut-out with a transparent background) and the About photo is `public/about.webp`.
+The hero portrait is `public/photo.webp` (the mountain photo) and the About photo is `public/about.webp`. The link preview image is `public/og-mountain.jpg` (1200×630).
 
 ## Credits
 

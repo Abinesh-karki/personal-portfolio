@@ -1,47 +1,63 @@
-# Abinesh Karki Portfolio
+# Abinesh Karki · Portfolio
 
-A responsive portfolio built with TypeScript and Vite.
+My personal portfolio website, live at **[abineshkarki.com.np](https://abineshkarki.com.np)**.
 
-## Host it on GitHub Pages
+It introduces who I am, the work I've done and the projects I've built, and gives an easy way to get in touch.
 
-The workflow in `.github/workflows/pages.yml` builds the site with Vite and publishes it to GitHub Pages on every push to `main`.
+## Pages
 
-One-time setup: on GitHub open this repository's **Settings → Pages** and set **Source** to **GitHub Actions**. The next push to `main` (or a manual run from the Actions tab) publishes the site.
+| Page | URL | What's on it |
+| --- | --- | --- |
+| Home | [`/`](https://abineshkarki.com.np/) | Intro, social links and About me |
+| Experience | [`/experience/`](https://abineshkarki.com.np/experience/) | Work experience |
+| Skills | [`/skills/`](https://abineshkarki.com.np/skills/) | Languages, tools and technologies |
+| Portfolio | [`/portfolio/`](https://abineshkarki.com.np/portfolio/) | Selected projects with links to their code |
+| Contact | [`/contact/`](https://abineshkarki.com.np/contact/) | Ways to reach me |
 
-## Connect the custom domain
+## Tech stack
 
-The repository contains a `public/CNAME` file for `abineshkarki.com.np`. In **Settings → Pages**, set the custom domain to `abineshkarki.com.np` and save it.
+- **TypeScript** and plain HTML and CSS, no UI framework
+- **Vite** for development and the multi-page build
+- **GitHub Pages** for hosting, deployed by GitHub Actions on every push to `main`
+- **Cloudflare DNS** for the custom domain, with HTTPS enforced
+- SEO basics: meta and Open Graph tags, JSON-LD, `sitemap.xml` and `robots.txt`
 
-GitHub Pages needs DNS records for the domain. If your current DNS provider lets you create records, add the four GitHub Pages `A` records for the apex domain (`@`):
-
-- `185.199.108.153`
-- `185.199.109.153`
-- `185.199.110.153`
-- `185.199.111.153`
-
-Optionally, add a `CNAME` record for `www` pointing to `Abinesh-karki.github.io`.
-
-The .np portal's DNS setting is for nameservers. If it does not let you add `A` and `CNAME` records directly, use a DNS provider that does, then enter that provider's nameservers in the .np portal under **Active Domain → Edit DNS**. DNS updates may take time to propagate. When GitHub Pages finishes verifying the domain, enable **Enforce HTTPS** in Pages settings.
-
-## Local development
+## Run it locally
 
 Requirements: Node.js 22 or newer.
 
-```powershell
+```bash
+git clone https://github.com/Abinesh-karki/personal-portfolio.git
+cd personal-portfolio
 npm install
 npm run dev
 ```
 
-Build the publishable files into `dist` with:
+Build the production files into `dist/` with `npm run build`, and preview that build with `npm run preview`.
 
-```powershell
-npm run build
+## Project structure
+
+```text
+index.html               Home page (hero and About me)
+experience/index.html    Experience page
+skills/index.html        Skills page
+portfolio/index.html     Portfolio page
+contact/index.html       Contact page
+src/main.ts              Shared page script
+src/styles.css           All styles
+src/partials/            Shared header and footer, inserted at build time
+public/                  Images, CNAME, sitemap.xml and robots.txt
+vite.config.ts           Page list and the partials plugin
+.github/workflows/       GitHub Pages deploy workflow
 ```
 
-Each page has its own folder (`experience/`, `skills/`, `portfolio/`, `contact/`) with an `index.html`; the home page (hero and About me) is the root `index.html`. The shared header and footer live in `src/partials/` and are inserted at build time by `vite.config.ts`. Visual changes go in `src/styles.css`. Add any new page to `vite.config.ts` and `public/sitemap.xml`.
+To add a page, create a folder with an `index.html`, then add it to `vite.config.ts` and `public/sitemap.xml`.
 
-The hero portrait is `public/photo.webp` (a square cut-out with a transparent background) and the About photo is `public/about.webp`.
+## Deployment
+
+`.github/workflows/pages.yml` builds the site and publishes it to GitHub Pages whenever `main` changes. The custom domain is set by `public/CNAME`.
 
 ## Credits
 
 The layout is based on [Portfolio - Tomasz Gajda](https://www.figma.com/community/file/897605510384968096/portfolio-tomasz-gajda) on Figma Community, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The design was adapted with new content, photos and extra pages. The same credit is kept as an HTML comment in the footer of every page (`src/partials/footer.html`); keep both.
+

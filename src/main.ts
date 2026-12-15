@@ -83,43 +83,70 @@ if ('IntersectionObserver' in window) {
   bars.forEach((bar) => bar.classList.add('in-view'));
 }
 
-// Contact form: send through FormSubmit, fall back to a Gmail draft if that fails
+// Contact form. With a Web3Forms access key the message is sent from the page;
+// without one (or if sending fails) a pre-filled Gmail draft opens instead,
+// because mailto: links often don't open Gmail on a PC.
+const WEB3FORMS_KEY = '';
+const OWNER_EMAIL = 'abineshkarki5@gmail.com';
 const form = document.querySelector<HTMLFormElement>('.contact-form');
+
 if (form) {
   const status = form.querySelector<HTMLElement>('.form-status');
   const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-  const owner = 'abineshkarki5@gmail.com';
+
+  const gmailLink = (data: FormData): string => {
+    const body = `${data.get('message') ?? ''}\n\n${data.get('name') ?? ''}\n${data.get('email') ?? ''}`;
+    const params = new URLSearchParams({ view: 'cm', fs: '1', to: OWNER_EMAIL, su: 'Hello from your website', body });
+    return `https://mail.google.com/mail/?${params.toString()}`;
+  };
+
+  const showFallback = (data: FormData, intro: string): void => {
+    if (!status) return;
+    status.textContent = intro;
+    const link = document.createElement('a');
+    link.href = gmailLink(data);
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'Open it in Gmail';
+    const mail = document.createElement('a');
+    mail.href = `mailto:${OWNER_EMAIL}`;
+    mail.textContent = OWNER_EMAIL;
+    status.append(link, ' or email ', mail, '.');
+  };
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (!form.reportValidity()) return;
     const data = new FormData(form);
-    if (data.get('_honey')) return;
+    if (data.get('botcheck')) return;
+
+    if (!WEB3FORMS_KEY) {
+      window.open(gmailLink(data), '_blank', 'noopener');
+      showFallback(data, 'Your message is ready in a new Gmail tab. If it didn’t open: ');
+      return;
+    }
+
     if (button) button.disabled = true;
     if (status) status.textContent = 'Sending…';
-
+    const timeout = new AbortController();
+    const timer = window.setTimeout(() => timeout.abort(), 12000);
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${owner}`, {
+      data.append('access_key', WEB3FORMS_KEY);
+      data.append('subject', 'New message from abineshkarki.com.np');
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { Accept: 'application/json' },
         body: data,
+        signal: timeout.signal,
       });
-      const result = (await response.json().catch(() => ({}))) as { success?: string | boolean };
-      if (!response.ok || String(result.success) !== 'true') throw new Error('send failed');
+      const result = (await response.json().catch(() => ({}))) as { success?: boolean };
+      if (!response.ok || !result.success) throw new Error('send failed');
       form.reset();
       if (status) status.textContent = 'Thanks! Your message was sent. I’ll reply by email soon.';
     } catch {
-      const body = `${data.get('message') ?? ''}\n\n${data.get('name') ?? ''} (${data.get('email') ?? ''})`;
-      const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${owner}&su=${encodeURIComponent('Hello from your website')}&body=${encodeURIComponent(body)}`;
-      if (status) {
-        status.textContent = 'The message couldn’t be sent from here. ';
-        const link = document.createElement('a');
-        link.href = gmail;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.textContent = 'Send it with Gmail instead';
-        status.append(link);
-      }
+      showFallback(data, 'The message couldn’t be sent from here. ');
     } finally {
+      window.clearTimeout(timer);
       if (button) button.disabled = false;
     }
   });

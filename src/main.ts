@@ -17,11 +17,70 @@ if (toggle && nav) {
   });
 }
 
-// Old one-page links like /#experience now live on their own pages
-const movedSections = ['experience', 'skills', 'portfolio', 'contact'];
-const legacyHash = window.location.hash.slice(1);
-if (window.location.pathname === '/' && movedSections.includes(legacyHash)) {
-  window.location.replace(`/${legacyHash}/`);
+// Highlight the nav link of the section in view
+const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('#main-nav a[href^="#"]')];
+const sections = navLinks
+  .map((link) => document.getElementById(link.hash.slice(1)))
+  .filter((section): section is HTMLElement => section !== null);
+
+if ('IntersectionObserver' in window && sections.length) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((link) => {
+          if (link.hash === `#${entry.target.id}`) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+  sections.forEach((section) => observer.observe(section));
+}
+
+// Kagajapatra consent demo in the Working on card
+const vault = document.querySelector<HTMLElement>('.build-card .vault-window');
+if (vault) {
+  const result = vault.querySelector<HTMLElement>('.access-result');
+  const kycState = vault.querySelector<HTMLElement>('.kyc-state');
+  const messages: Record<string, [string, string]> = {
+    allowed: ['Shared with Sample Bank Ltd. until tomorrow. Logged in access history.', 'Shared · expires in 24 h'],
+    declined: ['Request declined. Nothing was shared.', 'Consent required'],
+  };
+  const initial = result?.textContent ?? '';
+
+  vault.querySelectorAll<HTMLButtonElement>('[data-choice]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const choice = button.dataset.choice ?? '';
+      vault.dataset.state = choice;
+      if (result) result.textContent = messages[choice][0];
+      if (kycState) kycState.textContent = messages[choice][1];
+      vault.querySelector<HTMLButtonElement>('.access-reset')?.focus();
+    });
+  });
+  vault.querySelector('.access-reset')?.addEventListener('click', () => {
+    delete vault.dataset.state;
+    if (result) result.textContent = initial;
+    if (kycState) kycState.textContent = 'Consent required';
+    vault.querySelector<HTMLButtonElement>('[data-choice="allowed"]')?.focus();
+  });
+}
+
+// Fill progress bars when they scroll into view
+const bars = document.querySelectorAll<HTMLElement>('.progress');
+if ('IntersectionObserver' in window) {
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        barObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  bars.forEach((bar) => barObserver.observe(bar));
+} else {
+  bars.forEach((bar) => bar.classList.add('in-view'));
 }
 
 const year = document.getElementById('year');

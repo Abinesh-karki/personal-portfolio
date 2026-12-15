@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abineshkarki.com.np/sitemap.xml

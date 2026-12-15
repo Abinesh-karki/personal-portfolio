@@ -42,4 +42,6 @@ Each page has its own folder (`experience/`, `skills/`, `portfolio/`, `contact/`
 
 The hero portrait is `public/photo.webp` (a square cut-out with a transparent background) and the About photo is `public/about.webp`.
 
-The layout is based on the [Portfolio - Tomasz Gajda](https://www.figma.com/community/file/897605510384968096/portfolio-tomasz-gajda) Figma community file, licensed CC BY 4.0. Keep the credit in the footer.
+## Credits
+
+The layout is based on [Portfolio - Tomasz Gajda](https://www.figma.com/community/file/897605510384968096/portfolio-tomasz-gajda) on Figma Community, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The design was adapted with new content, photos and extra pages. The same credit is kept as an HTML comment in the footer of every page (`src/partials/footer.html`); keep both.

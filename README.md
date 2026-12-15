@@ -42,6 +42,15 @@ The whole site is one scrolling page in the root `index.html` (hero, About me, E
 
 The hero portrait is `public/photo.webp` (the mountain photo) and the About photo is `public/about.webp`. The link preview image is `public/og-mountain.jpg` (1200×630).
 
+## Projects come from GitHub
+
+The Projects cards are built from the public repositories on github.com/Abinesh-karki each time the site builds (`github-projects.ts`). Forks, archived repos and the profile README repo are left out. The site rebuilds on every push, every 6 hours, and when you press **Run workflow** under Actions > Build and deploy portfolio, so a new or deleted repo shows up within about 6 hours, or a minute or two after a manual run.
+
+- To hide a repo, add the topic `hide-from-portfolio` to it on GitHub.
+- A repo's description, main language and Website field fill its card, and the Website adds a Live link.
+- To give a repo a nicer title, blurb or icon, add it to `overrides` in `github-projects.ts`.
+- Offline local builds use `github-projects.fallback.json`.
+
 ## Credits
 
 The layout is based on [Portfolio - Tomasz Gajda](https://www.figma.com/community/file/897605510384968096/portfolio-tomasz-gajda) on Figma Community, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The design was adapted with new content, photos and extra sections. The same credit is kept as an HTML comment in the footer of every page (`src/partials/footer.html`); keep both.

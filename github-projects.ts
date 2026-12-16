@@ -1,5 +1,8 @@
-// Builds the Projects cards from Abinesh's public GitHub repositories at build time.
+// Builds the Projects cards from Abinesh's GitHub repositories at build time.
 // A repo added on GitHub shows up on the next build, and a deleted one disappears.
+// Public repos are shown unless hidden. Private repos are shown only when they
+// carry the topic "portfolio" and the build has a PORTFOLIO_TOKEN that can read them;
+// their cards get no GitHub link (it would 404 for visitors), only the Website link.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { Plugin } from 'vite';
@@ -11,6 +14,7 @@ const MARKER = '<!-- github-projects -->';
 // are skipped too. Adding the topic "hide-from-portfolio" to a repo on GitHub also hides it.
 const HIDDEN = new Set(['abinesh-karki']);
 const HIDE_TOPIC = 'hide-from-portfolio';
+const SHOW_PRIVATE_TOPIC = 'portfolio';
 
 // Nicer wording and icons for known repos. Anything not listed here uses the
 // repo's own name, description, language and website from GitHub.
@@ -67,6 +71,7 @@ interface Repo {
   language: string | null;
   homepage: string | null;
   fork: boolean;
+  private?: boolean;
   archived: boolean;
   topics?: string[];
   pushed_at: string;
@@ -88,12 +93,18 @@ async function fetchRepos(): Promise<Repo[]> {
     Accept: 'application/vnd.github+json',
     'User-Agent': 'portfolio-build',
   };
-  const token = process.env.GITHUB_TOKEN;
+  // PORTFOLIO_TOKEN is a personal token that can read the owner's private repos.
+  // Without it only public repos are listed.
+  const personal = process.env.PORTFOLIO_TOKEN;
+  const token = personal || process.env.GITHUB_TOKEN;
   if (token) headers.Authorization = `Bearer ${token}`;
+  const list = personal
+    ? 'https://api.github.com/user/repos?affiliation=owner&visibility=all'
+    : `https://api.github.com/users/${OWNER}/repos?type=owner`;
 
   const repos: Repo[] = [];
   for (let page = 1; page <= 10; page++) {
-    const response = await fetch(`https://api.github.com/users/${OWNER}/repos?type=owner&per_page=100&page=${page}`, { headers });
+    const response = await fetch(`${list}&per_page=100&page=${page}`, { headers });
     if (!response.ok) throw new Error(`GitHub API answered ${response.status} ${response.statusText}`);
     const batch = (await response.json()) as Repo[];
     repos.push(...batch);
@@ -119,6 +130,7 @@ export function selectRepos(repos: Repo[]): Repo[] {
     .filter((repo) => !repo.fork && !repo.archived)
     .filter((repo) => !HIDDEN.has(repo.name.toLowerCase()))
     .filter((repo) => !(repo.topics ?? []).includes(HIDE_TOPIC))
+    .filter((repo) => !repo.private || (repo.topics ?? []).includes(SHOW_PRIVATE_TOPIC))
     .sort((a, b) => {
       const lastA = overrides[a.name.toLowerCase()]?.last ? 1 : 0;
       const lastB = overrides[b.name.toLowerCase()]?.last ? 1 : 0;
@@ -142,7 +154,7 @@ function card(repo: Repo): string {
                 <h3>${escape(title)}</h3>
                 ${blurb ? `<p>${escape(blurb)}</p>` : ''}
                 <div class="project-links">
-                  ${link(repo.html_url, `${githubIcon}GitHub Repo`)}
+                  ${repo.private ? '<span class="private-repo">Private repo</span>' : link(repo.html_url, `${githubIcon}GitHub Repo`)}
                   ${live ? link(live, '<span class="live-dot" aria-hidden="true"></span>Live') : ''}
                 </div>
               </div>

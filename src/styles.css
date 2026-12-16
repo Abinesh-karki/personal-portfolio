@@ -241,6 +241,14 @@ svg.line { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: 
 .build-subtitle { font-size: 19px; font-weight: 600; color: #cfcfcf; margin: 8px 0 20px; }
 .build-info > p:not(.build-subtitle):not(.note) { color: #b5b5b5; }
 .build-info .tags { margin-bottom: 28px; }
+.build-app { margin: 24px 0 0; padding: 20px 22px; border: 1px solid #3a3a3a; }
+.build-app-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; white-space: nowrap; font-family: var(--font-ui); font-weight: 700; color: var(--white); margin-bottom: 8px; }
+.build-app-title svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.build-app-title span { margin-left: auto; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #9be89b; }
+.build-info .build-app > p:not(.build-app-title) { color: #b5b5b5; }
+.build-app-features { margin-top: 12px; display: grid; gap: 8px; }
+.build-app-features li { position: relative; padding-left: 18px; font-size: 15px; color: #d5d5d5; }
+.build-app-features li::before { content: ''; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; background: var(--white); }
 .progress { margin-bottom: 32px; }
 .progress-update { font-weight: 600; color: #e5e5e5; }
 .progress-track { height: 10px; margin: 14px 0 8px; background: #2a2a2a; overflow: hidden; }
@@ -282,6 +290,7 @@ svg.line { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: 
 .project-links a { display: inline-flex; align-items: center; gap: 8px; border-bottom: 2px solid transparent; transition: border-color .16s var(--ease); }
 .project-links a:hover { border-color: var(--ink); }
 .project-links svg { width: 20px; height: 20px; }
+.project-links .private-repo { color: var(--grey); }
 .live-dot { width: 10px; height: 10px; border-radius: 50%; background: #d43c3c; box-shadow: 0 0 0 4px rgba(212, 60, 60, .2); }
 
 /* Contact */

@@ -241,7 +241,25 @@ svg.line { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: 
 .build-subtitle { font-size: 19px; font-weight: 600; color: #cfcfcf; margin: 8px 0 20px; }
 .build-info > p:not(.build-subtitle):not(.note) { color: #b5b5b5; }
 .build-info .tags { margin-bottom: 28px; }
-.progress { margin-bottom: 32px; }
+.build-card + .build-card { margin-top: 40px; }
+.phone-mock { position: relative; width: min(250px, 80%); padding: 14px 10px 18px; background: var(--white); color: var(--ink); border: 2px solid var(--ink); border-radius: 34px; box-shadow: 12px 12px 0 var(--ink); transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+.build-card:hover .phone-mock { transform: translate(-4px, -6px) rotate(1deg); box-shadow: 18px 18px 0 var(--ink); }
+.phone-notch { width: 70px; height: 16px; margin: 0 auto 12px; background: var(--ink); border-radius: 10px; }
+.phone-screen { padding: 4px 8px; }
+.phone-top { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 15px; }
+.phone-top small { font-family: var(--font-ui); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.phone-lock { display: grid; justify-items: center; gap: 10px; margin: 22px 0 14px; font-size: 13px; text-align: center; }
+.phone-lock svg { width: 64px; height: 64px; padding: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; border: 2px solid var(--ink); border-radius: 50%; }
+.phone-pin { display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; }
+.phone-pin i { width: 10px; height: 10px; border: 2px solid var(--ink); border-radius: 50%; }
+.phone-pin i:nth-child(-n+3) { background: var(--ink); }
+.phone-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; }
+.phone-actions span { padding: 7px 4px; border: 2px solid var(--ink); font-family: var(--font-ui); font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; text-align: center; }
+.phone-actions span:first-child { background: var(--ink); color: var(--white); }
+.phone-rows .doc-row { padding: 8px 12px; margin-bottom: 6px; }
+.phone-rows .doc-row b { font-size: 13px; }
+.phone-rows .doc-row small { font-size: 11px; }
+.build-info .progress { margin-bottom: 32px; }
 .progress-update { font-weight: 600; color: #e5e5e5; }
 .progress-track { height: 10px; margin: 14px 0 8px; background: #2a2a2a; overflow: hidden; }
 .progress-bar { height: 100%; width: 0; background: var(--white); transition: width 1.2s var(--ease); }
@@ -282,6 +300,7 @@ svg.line { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: 
 .project-links a { display: inline-flex; align-items: center; gap: 8px; border-bottom: 2px solid transparent; transition: border-color .16s var(--ease); }
 .project-links a:hover { border-color: var(--ink); }
 .project-links svg { width: 20px; height: 20px; }
+.project-links .private-repo { color: var(--grey); }
 .live-dot { width: 10px; height: 10px; border-radius: 50%; background: #d43c3c; box-shadow: 0 0 0 4px rgba(212, 60, 60, .2); }
 
 /* Contact */

@@ -51,6 +51,16 @@ The Projects cards are built from the public repositories on github.com/Abinesh-
 - To give a repo a nicer title, blurb or icon, add it to `overrides` in `github-projects.ts`.
 - Offline local builds use `github-projects.fallback.json`.
 
+### Private repos
+
+Private repos can get a card too, without making the code public:
+
+1. Create a fine-grained personal access token on GitHub (Settings > Developer settings > Fine-grained tokens) with **Repository access: All repositories** and only **Metadata: Read-only** permission.
+2. In this repo open **Settings > Secrets and variables > Actions** and add it as a secret named `PORTFOLIO_TOKEN`.
+3. On each private repo you want shown, add the topic `portfolio` and a description (and a Website if it has one).
+
+A private repo's card shows its description, language and Live link, plus a "Private repo" label instead of a GitHub link. Private repos without the `portfolio` topic stay off the site. Without the secret, only public repos are listed.
+
 ## Credits
 
 The layout is based on [Portfolio - Tomasz Gajda](https://www.figma.com/community/file/897605510384968096/portfolio-tomasz-gajda) on Figma Community, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The design was adapted with new content, photos and extra sections. The same credit is kept as an HTML comment in the footer of every page (`src/partials/footer.html`); keep both.

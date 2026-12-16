@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import { githubProjects } from './github-projects.ts';
+import { buildProgress } from './build-progress.ts';
 
 // The old separate pages now only redirect to sections of the one-page site.
 const pages = ['experience', 'skills', 'portfolio', 'contact'];
@@ -19,7 +20,7 @@ function sharedLayout(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [githubProjects(), sharedLayout()],
+  plugins: [githubProjects(), buildProgress(), sharedLayout()],
   build: {
     rolldownOptions: {
       input: {

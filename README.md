@@ -61,6 +61,12 @@ Private repos can get a card too, without making the code public:
 
 A private repo's card shows its description, language and Live link, plus a "Private repo" label instead of a GitHub link. Private repos without the `portfolio` topic stay off the site. Without the secret, only public repos are listed.
 
+## Automatic progress bars
+
+A progress bar can follow a checklist in another repo (`build-progress.ts`). In `index.html` the bar sets `data-progress-repo="owner/repo"` and `data-progress-path="PROGRESS.md"`. At each build the file's Markdown checkboxes are counted (`- [x]` done, `- [ ]` open) and the bar shows the share that is done. If the file can't be read, the bar keeps the percentage written in `index.html` (the app card starts at 60%).
+
+For a private repo, add a secret `PROGRESS_TOKEN`: a fine-grained token with access to only that repo and **Contents: Read-only**.
+
 ## Credits
 
 The layout is based on [Portfolio - Tomasz Gajda](https://www.figma.com/community/file/897605510384968096/portfolio-tomasz-gajda) on Figma Community, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The design was adapted with new content, photos and extra sections. The same credit is kept as an HTML comment in the footer of every page (`src/partials/footer.html`); keep both.

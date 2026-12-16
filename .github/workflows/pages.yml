@@ -38,6 +38,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Optional: a read-only personal token so private repos tagged "portfolio" get cards too.
           PORTFOLIO_TOKEN: ${{ secrets.PORTFOLIO_TOKEN }}
+          # Optional: read-only token for the app repo's PROGRESS.md (progress bar).
+          PROGRESS_TOKEN: ${{ secrets.PROGRESS_TOKEN }}
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:

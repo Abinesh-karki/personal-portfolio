@@ -63,7 +63,7 @@ A private repo's card shows its description, language and Live link, plus a "Pri
 
 ## Automatic progress bars
 
-A progress bar can follow a checklist in another repo (`build-progress.ts`). In `index.html` the bar sets `data-progress-repo="owner/repo"` and `data-progress-path="PROGRESS.md"`. At each build the file's Markdown checkboxes are counted (`- [x]` done, `- [ ]` open) and the bar shows the share that is done. If the file can't be read, the bar stays hidden.
+A progress bar can follow a checklist in another repo (`build-progress.ts`). In `index.html` the bar sets `data-progress-repo="owner/repo"` and `data-progress-path="PROGRESS.md"`. At each build the file's Markdown checkboxes are counted (`- [x]` done, `- [ ]` open) and the bar shows the share that is done. If the file can't be read, the bar keeps the percentage written in `index.html` (the app card starts at 60%).
 
 For a private repo, add a secret `PROGRESS_TOKEN`: a fine-grained token with access to only that repo and **Contents: Read-only**.
 

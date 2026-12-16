@@ -2,14 +2,14 @@
 // a GitHub repo, so the number follows the real work without editing this site.
 //
 // In index.html a bar opts in with:
-//   <div class="progress" data-progress-repo="owner/repo" data-progress-path="PROGRESS.md" hidden>
+//   <div class="progress" data-progress-repo="owner/repo" data-progress-path="PROGRESS.md" style="--value: 60%">
 // The file's Markdown checkboxes are counted: "- [x]" is done, "- [ ]" is open.
 // The bar shows done / total. If the file can't be read (no token, no repo set,
-// no checkboxes), the bar stays hidden rather than showing a made-up number.
+// no checkboxes), the bar keeps the value written in index.html.
 // Private repos need a PROGRESS_TOKEN (or PORTFOLIO_TOKEN) secret with Contents: Read-only.
 import type { Plugin } from 'vite';
 
-const BAR = /<div class="progress" data-progress-repo="([^"]*)" data-progress-path="([^"]*)" hidden>([\s\S]*?<\/p>\s*<\/div>)/g;
+const BAR = /<div class="progress" data-progress-repo="([^"]*)" data-progress-path="([^"]*)" style="--value: \d+%">([\s\S]*?<\/p>\s*<\/div>)/g;
 
 export function countChecklist(text: string): { done: number; total: number } {
   const boxes = text.match(/^\s*[-*+] \[[ xX]\]/gm) ?? [];
@@ -37,7 +37,7 @@ async function fill(repo: string, path: string, inner: string): Promise<string |
       .replace(/aria-valuenow="\d+"/, `aria-valuenow="${value}"`)
       .replace(/(<p class="progress-label">)[^<]*/, `$1Progress: ${value}% complete (${done} of ${total} tasks)`)}`;
   } catch (error) {
-    console.warn(`[build-progress] Hiding bar: ${(error as Error).message}`);
+    console.warn(`[build-progress] Keeping the value in index.html: ${(error as Error).message}`);
     return undefined;
   }
 }

@@ -55,7 +55,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=IBM+Plex+Mono:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
@@ -96,6 +96,14 @@
           <img class="hero-photo" src="/photo.webp" alt="Abinesh Karki on a mountain trail in the Himalaya" width="960" height="1280" fetchpriority="high">
         </div>
       </section>
+      <section class="glance" aria-label="At a glance">
+        <div class="container glance-grid">
+          <div class="glance-item"><p class="glance-k">Now</p><p class="glance-v">ISMS Intern</p><p class="glance-d">Nepal Realistic Solution, since Aug 2026</p></div>
+          <div class="glance-item"><p class="glance-k">Audit</p><p class="glance-v">ISO/IEC 27001:2022</p><p class="glance-d">Led a student internal ISMS audit</p></div>
+          <div class="glance-item"><p class="glance-k">Study</p><p class="glance-v">BSc (Hons) CN &amp; IT Security</p><p class="glance-d">Islington College, London Met, 2024 – now</p></div>
+          <div class="glance-item"><p class="glance-k">Building</p><p class="glance-v">Kagajapatra</p><p class="glance-d">Consent-based KYC, about 80% done</p></div>
+        </div>
+      </section>
       <section class="mission" aria-labelledby="mission-title">
         <div class="mission-frame">
           <div class="mission-bar"><span>File AK-001</span><span>Clearance: public</span></div>
@@ -123,11 +131,11 @@
         </div>
       </section>
       <section class="section section-light" id="about">
-        <div class="container narrow">
-          <h2 class="boxed-title">About me</h2>
+        <div class="container about-intro">
+          <header class="sec-head"><p class="sec-num"><span>01</span> About</p><h2>Security, <em>privacy</em> and the people in between</h2></header>
           <p class="lead">I’m an aspiring security practitioner who enjoys exploring the space where software, privacy and real people meet. I learn by designing, building and testing practical projects.</p>
           <p class="lead">My current focus is Kagajapatra: a proposal and prototype exploring consent-based KYC and secure document storage for Nepal. The goal is to give people clearer control over when their identity information is shared.</p>
-          <a class="text-cta" href="#working-on">Explore</a>
+          <a class="text-cta" href="#working-on">See Kagajapatra</a>
         </div>
 
         <div class="container about-split">
@@ -141,10 +149,9 @@
           </div>
         </div>
       </section>
-
-      <section class="section section-dark" id="experience">
+      <section class="section section-alt" id="experience">
         <div class="container">
-          <h2 class="boxed-title boxed-title-light">Experience</h2>
+          <header class="sec-head"><p class="sec-num"><span>02</span> Experience</p><h2>Where I’ve <em>worked</em></h2></header>
           <ol class="timeline">
             <li class="job">
               <div class="job-when"><span>Aug 2026 – Present</span><span class="job-type">Internship</span></div>
@@ -165,11 +172,140 @@
           </ol>
         </div>
       </section>
-
-      <section class="section section-skills" id="skills">
+      <section class="section section-dark section-feature" id="working-on">
         <div class="container">
-          <h2 class="boxed-title">Skills</h2>
-          <p class="section-sub">What I study, practise and use</p>
+          <header class="sec-head sec-head-light"><p class="sec-num"><span>03</span> Featured</p><h2>Kagajapatra, my <em>main</em> project</h2><p class="sec-sub">Consent-based identity, built for Nepal. Web prototype and Android app, both in development.</p></header>
+          <article class="build-card">
+            <div class="build-visual">
+              <div class="vault-window">
+                <div class="window-bar"><span></span><span></span><span></span><b>kagajapatra / vault</b></div>
+                <div class="vault-main">
+                  <div class="vault-heading"><span>My documents</span><small>Encrypted</small></div>
+                  <div class="doc-row"><b>Citizenship document</b><small>Encrypted · private</small></div>
+                  <div class="doc-row shared"><b>KYC verification</b><small class="kyc-state">Consent required</small></div>
+                  <div class="access-request">
+                    <span>Sample Bank Ltd. requests access</span>
+                    <span class="access-actions"><button type="button" data-choice="declined">Decline</button><button type="button" class="allow" data-choice="allowed">Allow 24 h</button></span>
+                    <span class="access-result" aria-live="polite">Try it: choose what the bank can see.</span>
+                    <button type="button" class="access-reset">Reset demo</button>
+                  </div>
+                </div>
+              </div>
+              <span class="build-status">In development</span>
+            </div>
+            <div class="build-info">
+              <h3>Kagajapatra</h3>
+              <p class="build-subtitle">Consent-based central KYC and secure document vault</p>
+              <dl class="case-study">
+                <div><dt>Problem</dt><dd>In Nepal, people hand the same identity documents to every bank and organization, and copies end up stored in many places they can’t see or control.</dd></div>
+                <div><dt>What I’m building</dt><dd>Verify identity once, then share it only when the person says yes. Browser-side encryption, time-limited sharing, signed verification and an access history of who saw what.</dd></div>
+                <div><dt>Where it’s at</dt><dd>Academic prototype, about 80% complete, tested with fictional data. The website is live at kagajapatra.com.</dd></div>
+              </dl>
+              <a class="case-shot" href="https://kagajapatra.com/" target="_blank" rel="noopener noreferrer"><img src="/projects/kagajapatra-site.webp" alt="The Kagajapatra website: One KYC, every bank. A verified KYC ID card with an access request to approve or decline" width="1200" height="526" loading="lazy"></a>
+              <ul class="tags"><li>Privacy engineering</li><li>React</li><li>Django REST</li><li>Application security</li></ul>
+              <div class="progress" style="--value: 80%">
+                <div class="progress-track" role="progressbar" aria-label="Kagajapatra progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"><div class="progress-bar"></div></div>
+                <p class="progress-label">Progress: about 80% complete</p>
+              </div>
+              <div class="project-actions">
+                <a class="btn btn-light" href="https://kagajapatra.com/" target="_blank" rel="noopener noreferrer">Visit project</a>
+              </div>
+              <p class="note">Academic prototype. Not connected to real bank or government systems, and testing uses fictional data.</p>
+            </div>
+          </article>
+          <article class="build-card build-card-app">
+            <div class="build-visual">
+              <div class="phone-mock" aria-hidden="true">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                  <div class="phone-top"><b>Kagajapatra</b><small>Locked</small></div>
+                  <div class="phone-lock">
+                    <svg viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4M14 13.12c0 2.38 0 6.38-1 8.88M17.29 21.02c.12-.6.43-2.3.5-3.02M2 12a10 10 0 0 1 18-6M2 16h.01M21.8 16c.2-2 .131-5.354 0-6M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2M8.65 22c.21-.66.45-1.32.57-2M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>
+                    <span>Touch the sensor to unlock</span>
+                  </div>
+                  <div class="phone-pin"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="phone-actions"><span>PIN</span><span>Password</span></div>
+                  <div class="phone-rows">
+                    <div class="doc-row"><b>My details</b><small>KYC info</small></div>
+                    <div class="doc-row"><b>Enable biometric</b><small>Fingerprint on</small></div>
+                  </div>
+                </div>
+              </div>
+              <span class="build-status">In development</span>
+            </div>
+            <div class="build-info">
+              <h3>Kagajapatra app</h3>
+              <p class="build-subtitle">Android app for the Kagajapatra vault</p>
+              <p>The mobile side of Kagajapatra, built as part of my final year project. The app keeps one saved session behind an app lock, so opening it takes a fingerprint, a 4 to 6 digit app PIN or the account password. A Profile page brings together your KYC details, support, biometric unlock and PIN settings.</p>
+              <ul class="tags"><li>Android</li><li>Biometric unlock</li><li>Mobile security</li><li>Final year project</li></ul>
+              <div class="progress" data-progress-repo="" data-progress-path="PROGRESS.md" style="--value: 60%">
+                <div class="progress-track" role="progressbar" aria-label="Kagajapatra app progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><div class="progress-bar"></div></div>
+                <p class="progress-label">Progress: about 60% complete</p>
+              </div>
+              <div class="project-actions">
+                <a class="btn btn-light" href="https://kagajapatra.com/" target="_blank" rel="noopener noreferrer">Visit project</a>
+              </div>
+              <p class="note">Academic prototype, still in development.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="section section-light" id="security-work">
+        <div class="container">
+          <header class="sec-head"><p class="sec-num"><span>04</span> Security work</p><h2>Audits, attacks and <em>fixes</em></h2><p class="sec-sub">Coursework and lab projects, with what I did and what came out of it.</p></header>
+          <div class="work-cards">
+            <article class="work-card">
+              <p class="mini-lang">ISO/IEC 27001:2022 · Clauses 4–10</p>
+              <h3>Internal ISMS audit of a college</h3>
+              <p>Ran a student-led internal audit of a college’s ISMS. Reviewed network and server controls, application access management and outsourced supplier arrangements through interviews and evidence review.</p>
+              <p class="work-result"><b>Result:</b> a formal audit report with scope, methodology, major and minor non-conformities, key findings and a concluding statement.</p>
+            </article>
+            <article class="work-card">
+              <p class="mini-lang">Kali Linux · Burp Suite · OWASP Top Ten 2021</p>
+              <h3>Secure Bank: access control analysis</h3>
+              <p>Threat-modelled a vulnerable banking web app against the Lockheed Martin Cyber Kill Chain and demonstrated six privilege escalation attacks, including IDOR on transaction endpoints and mass-assignment role injection.</p>
+              <p class="work-result"><b>Result:</b> code-level fixes (server-side session checks, role-based access control, input allow-lists) that closed the Broken Access Control (A01:2021) issues.</p>
+            </article>
+            <article class="work-card">
+              <p class="mini-lang">Python · Flask · Flask-SocketIO · pywin32</p>
+              <h3>Windows event log monitoring dashboard</h3>
+              <p>Built a real-time dashboard that streams System, Application and Security logs to a web page, parsing event ID, source, type and message.</p>
+              <p class="work-result"><b>Result:</b> filtering by event ID, source and keyword, with structured error handling and debug logging for IT operations.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section section-alt" id="projects">
+        <div class="container">
+          <header class="sec-head"><p class="sec-num"><span>05</span> Projects</p><h2>Things I’ve <em>built</em></h2><p class="sec-sub">Apps from coursework and practice, each with its code on GitHub.</p></header>
+          <div class="crt" tabindex="0" aria-label="Project monitor. Use the arrow keys or the buttons to change channel.">
+            <div class="crt-body">
+              <div class="crt-screen">
+                <div class="crt-content" aria-live="polite"></div>
+                <canvas class="crt-noise" aria-hidden="true"></canvas>
+                <span class="crt-scan" aria-hidden="true"></span>
+              </div>
+              <div class="crt-panel">
+                <span class="crt-brand">AK&#8209;128</span>
+                <span class="crt-channel" aria-hidden="true">CH 00</span>
+                <span class="crt-buttons">
+                  <button class="crt-prev" type="button" aria-label="Previous project">&#9664;</button>
+                  <button class="crt-next" type="button" aria-label="Next project">&#9654;</button>
+                </span>
+                <span class="crt-led" aria-hidden="true"></span>
+              </div>
+            </div>
+            <span class="crt-stand" aria-hidden="true"></span>
+          </div>
+          <div class="project-cards">
+            <!-- github-projects -->
+          </div>
+          <div class="more-cta"><a class="btn btn-outline-dark" href="https://github.com/Abinesh-karki?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories on GitHub</a></div>
+        </div>
+      </section>
+      <section class="section section-light" id="skills">
+        <div class="container">
+          <header class="sec-head"><p class="sec-num"><span>06</span> Skills</p><h2>Skills and <em>certifications</em></h2><p class="sec-sub">What I study, practise and use, with where I used each one.</p></header>
           <h3 class="skill-group">Security &amp; compliance</h3>
           <ul class="skill-cards">
             <li class="skill-card">
@@ -254,144 +390,9 @@
           </ul>
         </div>
       </section>
-
-      <section class="section section-light" id="security-work">
+      <section class="section section-alt" id="contact">
         <div class="container">
-          <h2 class="boxed-title">Security work</h2>
-          <p class="section-sub">Coursework and lab projects, with what I did and found</p>
-          <div class="work-cards">
-            <article class="work-card">
-              <p class="mini-lang">ISO/IEC 27001:2022 · Clauses 4–10</p>
-              <h3>Internal ISMS audit of a college</h3>
-              <p>Ran a student-led internal audit of a college’s ISMS. Reviewed network and server controls, application access management and outsourced supplier arrangements through interviews and evidence review.</p>
-              <p class="work-result"><b>Result:</b> a formal audit report with scope, methodology, major and minor non-conformities, key findings and a concluding statement.</p>
-            </article>
-            <article class="work-card">
-              <p class="mini-lang">Kali Linux · Burp Suite · OWASP Top Ten 2021</p>
-              <h3>Secure Bank: access control analysis</h3>
-              <p>Threat-modelled a vulnerable banking web app against the Lockheed Martin Cyber Kill Chain and demonstrated six privilege escalation attacks, including IDOR on transaction endpoints and mass-assignment role injection.</p>
-              <p class="work-result"><b>Result:</b> code-level fixes (server-side session checks, role-based access control, input allow-lists) that closed the Broken Access Control (A01:2021) issues.</p>
-            </article>
-            <article class="work-card">
-              <p class="mini-lang">Python · Flask · Flask-SocketIO · pywin32</p>
-              <h3>Windows event log monitoring dashboard</h3>
-              <p>Built a real-time dashboard that streams System, Application and Security logs to a web page, parsing event ID, source, type and message.</p>
-              <p class="work-result"><b>Result:</b> filtering by event ID, source and keyword, with structured error handling and debug logging for IT operations.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-      <section class="section section-dark" id="working-on">
-        <div class="container">
-          <p class="eyebrow">Current build</p>
-          <h2 class="boxed-title boxed-title-light">Working on</h2>
-          <article class="build-card">
-            <div class="build-visual">
-              <div class="vault-window">
-                <div class="window-bar"><span></span><span></span><span></span><b>kagajapatra / vault</b></div>
-                <div class="vault-main">
-                  <div class="vault-heading"><span>My documents</span><small>Encrypted</small></div>
-                  <div class="doc-row"><b>Citizenship document</b><small>Encrypted · private</small></div>
-                  <div class="doc-row shared"><b>KYC verification</b><small class="kyc-state">Consent required</small></div>
-                  <div class="access-request">
-                    <span>Sample Bank Ltd. requests access</span>
-                    <span class="access-actions"><button type="button" data-choice="declined">Decline</button><button type="button" class="allow" data-choice="allowed">Allow 24 h</button></span>
-                    <span class="access-result" aria-live="polite">Try it: choose what the bank can see.</span>
-                    <button type="button" class="access-reset">Reset demo</button>
-                  </div>
-                </div>
-              </div>
-              <span class="build-status">In development</span>
-            </div>
-            <div class="build-info">
-              <h3>Kagajapatra</h3>
-              <p class="build-subtitle">Consent-based central KYC and secure document vault</p>
-              <dl class="case-study">
-                <div><dt>Problem</dt><dd>In Nepal, people hand the same identity documents to every bank and organization, and copies end up stored in many places they can’t see or control.</dd></div>
-                <div><dt>What I’m building</dt><dd>Verify identity once, then share it only when the person says yes. Browser-side encryption, time-limited sharing, signed verification and an access history of who saw what.</dd></div>
-                <div><dt>Where it’s at</dt><dd>Academic prototype, about 80% complete, tested with fictional data. The website is live at kagajapatra.com.</dd></div>
-              </dl>
-              <a class="case-shot" href="https://kagajapatra.com/" target="_blank" rel="noopener noreferrer"><img src="/projects/kagajapatra-site.webp" alt="The Kagajapatra website: One KYC, every bank. A verified KYC ID card with an access request to approve or decline" width="1200" height="526" loading="lazy"></a>
-              <ul class="tags"><li>Privacy engineering</li><li>React</li><li>Django REST</li><li>Application security</li></ul>
-              <div class="progress" style="--value: 80%">
-                <div class="progress-track" role="progressbar" aria-label="Kagajapatra progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"><div class="progress-bar"></div></div>
-                <p class="progress-label">Progress: about 80% complete</p>
-              </div>
-              <div class="project-actions">
-                <a class="btn btn-light" href="https://kagajapatra.com/" target="_blank" rel="noopener noreferrer">Visit project</a>
-              </div>
-              <p class="note">Academic prototype. Not connected to real bank or government systems, and testing uses fictional data.</p>
-            </div>
-          </article>
-          <article class="build-card build-card-app">
-            <div class="build-visual">
-              <div class="phone-mock" aria-hidden="true">
-                <div class="phone-notch"></div>
-                <div class="phone-screen">
-                  <div class="phone-top"><b>Kagajapatra</b><small>Locked</small></div>
-                  <div class="phone-lock">
-                    <svg viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4M14 13.12c0 2.38 0 6.38-1 8.88M17.29 21.02c.12-.6.43-2.3.5-3.02M2 12a10 10 0 0 1 18-6M2 16h.01M21.8 16c.2-2 .131-5.354 0-6M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2M8.65 22c.21-.66.45-1.32.57-2M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>
-                    <span>Touch the sensor to unlock</span>
-                  </div>
-                  <div class="phone-pin"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                  <div class="phone-actions"><span>PIN</span><span>Password</span></div>
-                  <div class="phone-rows">
-                    <div class="doc-row"><b>My details</b><small>KYC info</small></div>
-                    <div class="doc-row"><b>Enable biometric</b><small>Fingerprint on</small></div>
-                  </div>
-                </div>
-              </div>
-              <span class="build-status">In development</span>
-            </div>
-            <div class="build-info">
-              <h3>Kagajapatra app</h3>
-              <p class="build-subtitle">Android app for the Kagajapatra vault</p>
-              <p>The mobile side of Kagajapatra, built as part of my final year project. The app keeps one saved session behind an app lock, so opening it takes a fingerprint, a 4 to 6 digit app PIN or the account password. A Profile page brings together your KYC details, support, biometric unlock and PIN settings.</p>
-              <ul class="tags"><li>Android</li><li>Biometric unlock</li><li>Mobile security</li><li>Final year project</li></ul>
-              <div class="progress" data-progress-repo="" data-progress-path="PROGRESS.md" style="--value: 60%">
-                <div class="progress-track" role="progressbar" aria-label="Kagajapatra app progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><div class="progress-bar"></div></div>
-                <p class="progress-label">Progress: about 60% complete</p>
-              </div>
-              <div class="project-actions">
-                <a class="btn btn-light" href="https://kagajapatra.com/" target="_blank" rel="noopener noreferrer">Visit project</a>
-              </div>
-              <p class="note">Academic prototype, still in development.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section section-light" id="projects">
-        <div class="container">
-          <h2 class="boxed-title">Projects</h2>
-          <div class="crt" tabindex="0" aria-label="Project monitor. Use the arrow keys or the buttons to change channel.">
-            <div class="crt-body">
-              <div class="crt-screen">
-                <div class="crt-content" aria-live="polite"></div>
-                <canvas class="crt-noise" aria-hidden="true"></canvas>
-                <span class="crt-scan" aria-hidden="true"></span>
-              </div>
-              <div class="crt-panel">
-                <span class="crt-brand">AK&#8209;128</span>
-                <span class="crt-channel" aria-hidden="true">CH 00</span>
-                <span class="crt-buttons">
-                  <button class="crt-prev" type="button" aria-label="Previous project">&#9664;</button>
-                  <button class="crt-next" type="button" aria-label="Next project">&#9654;</button>
-                </span>
-                <span class="crt-led" aria-hidden="true"></span>
-              </div>
-            </div>
-            <span class="crt-stand" aria-hidden="true"></span>
-          </div>
-          <div class="project-cards">
-            <!-- github-projects -->
-          </div>
-          <div class="more-cta"><a class="btn btn-outline-dark" href="https://github.com/Abinesh-karki?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories on GitHub</a></div>
-        </div>
-      </section>
-
-      <section class="section section-skills" id="contact">
-        <div class="container">
+          <header class="sec-head"><p class="sec-num"><span>07</span> Contact</p><h2>Get in <em>touch</em></h2></header>
           <div class="contact-card">
             <div class="contact-intro">
               <span class="contact-logo" aria-hidden="true"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill-rule="evenodd" d="M62 64 L62.0 64.0 L66.0 44.8 L70.0 37.3 L74.0 31.8 L78.0 27.4 L78 64 Z M83 64 L83.0 23.0 L85.8 21.0 L88.5 19.1 L91.2 17.5 L94.0 16.0 L94 64 Z M99 64 L99.0 13.7 L101.8 12.6 L104.5 11.7 L107.2 10.8 L110.0 10.1 L110 64 Z M115 64 L115.0 9.1 L117.8 8.7 L120.5 8.4 L123.2 8.1 L126.0 8.0 L126 64 Z M131 64 L131.0 8.1 L133.8 8.2 L136.5 8.5 L139.2 8.8 L142.0 9.3 L142 64 Z M147 64 L147.0 10.4 L149.8 11.1 L152.5 12.0 L155.2 13.0 L158.0 14.1 L158 64 Z M163 64 L163.0 16.5 L165.8 18.1 L168.5 19.8 L171.2 21.7 L174.0 23.8 L174 64 Z M179 64 L179.0 28.5 L182.8 32.7 L186.5 38.1 L190.2 45.4 L194.0 64.0 L194 64 Z M128 72 C178 72 202 106 202 150 L202 196 C202 212 208 222 216 230 H140 V182 H116 V230 H40 C48 222 54 212 54 196 L54 150 C54 106 78 72 128 72 Z M68 140 C84 126 108 126 118 140 L118 160 C104 150 84 150 68 140 Z M188 140 C172 126 148 126 138 140 L138 160 C152 150 172 150 188 140 Z"/></svg></span>
@@ -438,6 +439,11 @@
           </div>
         </div>
       </section>
+
+
+
+
+
     </main>
 
     <!-- include:footer -->

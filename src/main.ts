@@ -5,6 +5,16 @@ import { initCrt } from './crt';
 void initGlobe();
 initCrt();
 
+// Solid header once the page scrolls past the top
+const header = document.querySelector<HTMLElement>('.site-header');
+if (header) {
+  const onScroll = (): void => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
+
 // Mobile menu
 const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
 const nav = document.querySelector<HTMLElement>('#main-nav');

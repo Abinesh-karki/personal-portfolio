@@ -125,12 +125,17 @@ export function initIntro(): void {
     overlay.classList.add('intro-surprised');
     // Eyes widen, squeeze shut, then the light flickers on.
     window.setTimeout(() => eyesWrap.classList.add('intro-closed'), 260);
-    window.setTimeout(() => overlay.classList.add('intro-on'), 520);
+    // Then the light flickers on and the site grows out of a curved
+    // "screen" in the middle of the dark room until it fills the window.
+    window.setTimeout(() => {
+      overlay.classList.add('intro-on');
+      document.documentElement.classList.add('intro-reveal');
+    }, 520);
     window.setTimeout(() => {
       cancelAnimationFrame(frame);
       overlay.remove();
-      document.documentElement.classList.remove('intro-active');
-    }, 1700);
+      document.documentElement.classList.remove('intro-active', 'intro-reveal');
+    }, 2100);
   };
 
   const onKey = (e: KeyboardEvent): void => {

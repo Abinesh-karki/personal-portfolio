@@ -1,7 +1,11 @@
 import './styles.css';
 import { initIntro } from './intro';
+import { initSkillsWall } from './skills-wall';
+import { initTalk } from './talk';
 
 initIntro();
+initSkillsWall();
+initTalk();
 
 // Mobile menu
 const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');

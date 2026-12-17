@@ -424,8 +424,8 @@ svg.line { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: 
 .intro-beams {
   position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 2.2s ease .4s;
   background:
-    linear-gradient(118deg, transparent 38%, rgba(255,255,255,.05) 46%, transparent 54%),
-    linear-gradient(62deg, transparent 38%, rgba(255,255,255,.04) 46%, transparent 54%);
+    linear-gradient(118deg, transparent 38%, rgba(255,255,255,.07) 46%, transparent 54%),
+    linear-gradient(62deg, transparent 38%, rgba(255,255,255,.06) 46%, transparent 54%);
 }
 .intro-eyes { display: flex; gap: clamp(48px, 10vw, 140px); opacity: 0; transform: scale(.92); transition: opacity 1.6s ease .3s, transform 1.6s var(--ease) .3s; }
 .intro-awake .intro-eyes { opacity: 1; transform: none; }
@@ -463,18 +463,78 @@ svg.line { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: 
 .intro-switch-toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.75); transition: transform .25s var(--ease); }
 .intro-surprised .intro-switch-toggle::after { transform: translateX(14px); background: #fff; }
 
-/* Fluorescent-tube flicker, then the room fades in */
-.intro-on { animation: intro-flicker 1.2s linear forwards; }
+/* The light flickers, then the site grows out of a curved screen */
+.intro-on { animation: intro-flicker .9s linear forwards; }
 .intro-on .intro-eyes, .intro-on .intro-switch, .intro-on .intro-beams { opacity: 0; transition: opacity .15s; }
 @keyframes intro-flicker {
-  0%   { background: #000; opacity: 1; }
-  8%   { background: #e6e6e6; opacity: 1; }
-  14%  { background: #000; opacity: 1; }
-  22%  { background: #d7d7d7; opacity: 1; }
-  27%  { background: #000; opacity: 1; }
-  36%  { background: #e6e6e6; opacity: .85; }
-  60%  { background: #e6e6e6; opacity: .5; }
-  80%  { background: #e6e6e6; opacity: .2; }
-  100% { background: #e6e6e6; opacity: 0; }
+  0%   { opacity: 1; }
+  10%  { opacity: .15; }
+  18%  { opacity: 1; }
+  28%  { opacity: .05; }
+  34%  { opacity: .9; }
+  44%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+html.intro-reveal { background: #000; }
+.intro-reveal body {
+  animation: intro-screen 1.5s cubic-bezier(.7, 0, .2, 1) forwards;
+}
+@keyframes intro-screen {
+  0%   { clip-path: inset(30vh 26vw calc(100% - 70vh) 26vw round 12vw / 9vh); filter: brightness(.2); }
+  20%  { clip-path: inset(30vh 26vw calc(100% - 70vh) 26vw round 12vw / 9vh); filter: brightness(1.15); }
+  28%  { filter: brightness(.6); }
+  36%  { filter: brightness(1); }
+  100% { clip-path: inset(0 0 calc(100% - 100vh) 0 round 0 / 0); filter: none; }
 }
 @media (prefers-reduced-motion: reduce) { .intro { display: none; } }
+
+/* Skills wall: words and logos with physics (src/skills-wall.ts) */
+.skills-wall {
+  position: relative; height: 520px; margin: 0 0 64px; overflow: hidden;
+  background: var(--ink); border: 1px solid var(--ink); box-shadow: 12px 12px 0 var(--grey);
+  cursor: grab; user-select: none; -webkit-user-select: none;
+}
+.skills-wall.grabbing { cursor: grabbing; }
+.wall-word, .wall-logo { position: absolute; top: 0; left: 0; will-change: transform; transform: translate(-999px, -999px); }
+.wall-word {
+  padding: 6px 18px 8px; white-space: nowrap; background: var(--light-2); color: var(--ink);
+  font-family: var(--font-ui); font-size: clamp(24px, 4.2vw, 52px); font-weight: 700; line-height: 1; letter-spacing: -.01em; text-transform: uppercase;
+}
+.wall-word-light { background: var(--white); }
+.wall-logo { display: grid; place-items: center; background: var(--white); border-radius: 12px; }
+.wall-logo svg { width: 62%; height: 62%; }
+.wall-hint {
+  position: absolute; top: 18px; left: 50%; transform: translateX(-50%); z-index: 0;
+  font-family: var(--font-ui); font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--grey);
+  pointer-events: none; white-space: nowrap;
+}
+.wall-hint-touch { display: none; }
+@media (pointer: coarse) {
+  .skills-wall { cursor: pointer; }
+  .wall-hint-fine { display: none; }
+  .wall-hint-touch { display: block; }
+}
+@media (max-width: 640px) { .skills-wall { height: 420px; margin-bottom: 48px; box-shadow: 8px 8px 0 var(--grey); } }
+
+/* Let's talk: photo grows to fill the screen on scroll (src/talk.ts) */
+.talk { --p: 0; position: relative; height: 240vh; background: var(--light-2); }
+.talk-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; }
+.talk-photo {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%;
+  filter: grayscale(1) contrast(1.05);
+  clip-path: inset(calc((1 - var(--p)) * 30%) calc((1 - var(--p)) * 31%));
+}
+.talk-word {
+  position: absolute; top: 50%; z-index: 1;
+  font-family: var(--font-ui); font-size: clamp(44px, 8vw, 128px); font-weight: 700; line-height: 1; text-transform: uppercase; letter-spacing: -.02em;
+  color: var(--ink); opacity: calc(1.7 - var(--p) * 2.2);
+}
+.talk-left { right: 71%; transform: translate(calc(var(--p) * -60vw), -50%); }
+.talk-right { left: 71%; transform: translate(calc(var(--p) * 60vw), -50%); }
+@media (max-width: 860px) {
+  .talk { height: 200vh; }
+  .talk-photo { clip-path: inset(calc((1 - var(--p)) * 34%) calc((1 - var(--p)) * 18%)); }
+  .talk-word { top: auto; left: 0; right: 0; text-align: center; transform: none; }
+  .talk-left { top: calc(16% - var(--p) * 30%); }
+  .talk-right { bottom: calc(16% - var(--p) * 30%); }
+}

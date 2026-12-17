@@ -515,3 +515,38 @@ svg.line { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: 
   .crt-brand { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .crt-scan, .crt-on .crt-content { animation: none; } }
+
+/* Professional pass: headline, proof, certifications, security work, screenshots */
+.hero-headline { margin-top: 6px; font-family: var(--font-ui); font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.skill-level { line-height: 1.4; }
+
+.cert-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.cert-list li > a, .cert-list li > div {
+  display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 18px 22px;
+  background: var(--white); border-left: 4px solid var(--ink); line-height: 1.35;
+}
+.cert-list b { font-size: 17px; font-weight: 800; }
+.cert-list span { font-size: 14px; color: var(--ink-2); }
+.cert-list a { transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+.cert-list a:hover { transform: translateY(-2px); box-shadow: 6px 6px 0 var(--ink); }
+.cert-list a span { text-decoration: underline; text-underline-offset: 3px; }
+
+.work-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.work-card { display: flex; flex-direction: column; gap: 10px; padding: 30px 28px; background: var(--white); }
+.work-card h3 { font-size: 22px; font-weight: 800; line-height: 1.2; }
+.work-card > p:not(.mini-lang) { color: var(--ink-2); font-size: 16px; line-height: 1.6; }
+.work-card .work-result { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--light); color: var(--ink); }
+@media (max-width: 1024px) { .work-cards { grid-template-columns: 1fr; } }
+
+.case-study { display: grid; gap: 16px; margin: 4px 0 0; }
+.case-study dt { font-family: var(--font-ui); font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #8d8d8d; }
+.case-study dd { margin: 4px 0 0; color: #cfcfcf; line-height: 1.65; }
+.case-shot { display: block; margin-top: 24px; border: 1px solid #333; transition: border-color .2s var(--ease); }
+.case-shot:hover { border-color: #888; }
+.case-shot img { width: 100%; height: auto; }
+
+.project-card.has-shot { flex-wrap: wrap; padding-top: 0; overflow: hidden; }
+.project-shot {
+  flex: 0 0 calc(100% + 60px); margin: 0 -30px 6px; width: calc(100% + 60px); max-width: none;
+  aspect-ratio: 16 / 10; height: auto; object-fit: cover; object-position: top; border-bottom: 1px solid var(--light);
+}

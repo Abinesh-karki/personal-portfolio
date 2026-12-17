@@ -1,4 +1,9 @@
 import './styles.css';
+import { initGlobe } from './globe';
+import { initCrt } from './crt';
+
+void initGlobe();
+initCrt();
 
 // Mobile menu
 const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');

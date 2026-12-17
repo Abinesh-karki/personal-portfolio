@@ -412,46 +412,6 @@ svg.line { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: 
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
-/* Base camp: dotted globe band under the hero (src/globe.ts) */
-.mission { background: radial-gradient(ellipse at 50% 60%, #1a1a1d 0, #0a0a0b 55%, #000 100%); color: var(--white); padding: 24px; }
-.mission-frame {
-  position: relative; min-height: min(92vh, 860px); border: 1px solid rgba(255,255,255,.12);
-  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; line-height: 1.55; letter-spacing: .02em;
-  overflow: hidden;
-}
-.mission-bar { position: absolute; top: 18px; left: 24px; right: 24px; display: flex; justify-content: space-between; color: rgba(255,255,255,.6); text-transform: uppercase; letter-spacing: .14em; font-size: 12px; z-index: 2; }
-.mission-title {
-  position: absolute; top: 44px; left: 0; right: 0; text-align: center; z-index: 0; pointer-events: none;
-  font-family: var(--font-ui); font-size: clamp(64px, 15vw, 230px); font-weight: 700; line-height: .9; letter-spacing: -.03em; text-transform: uppercase;
-  color: var(--white);
-}
-.globe-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; cursor: grab; touch-action: pan-y; }
-.globe-canvas.dragging { cursor: grabbing; }
-.mission-panel { position: absolute; z-index: 2; max-width: 260px; color: rgba(255,255,255,.75); pointer-events: none; }
-.mission-label { color: rgba(255,255,255,.45); text-transform: uppercase; letter-spacing: .14em; font-size: 11px; margin-bottom: 6px; }
-.mission-big { font-size: 18px; font-weight: 600; color: var(--white); text-transform: uppercase; letter-spacing: .06em; }
-.mission-origin { left: 24px; top: 38%; }
-.mission-directives { right: 24px; top: 38%; padding: 14px 16px; border: 1px solid rgba(255,59,48,.55); border-radius: 6px; background: rgba(0,0,0,.35); }
-.mission-directives .mission-label { color: #ff6b61; }
-.mission-directives ol { margin: 0; padding-left: 18px; list-style: decimal; text-transform: uppercase; font-size: 12px; }
-.mission-status { left: 24px; bottom: 24px; max-width: 340px; }
-.status-dot { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 8px #3ddc84; vertical-align: 1px; }
-.mission-scroll {
-  position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 2;
-  padding: 8px 18px; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; color: rgba(255,255,255,.8); font-size: 12px;
-  transition: border-color .2s, color .2s;
-}
-.mission-scroll:hover { border-color: var(--white); color: var(--white); }
-@media (max-width: 860px) {
-  .mission { padding: 12px; }
-  .mission-frame { min-height: 0; display: flex; flex-direction: column; gap: 18px; padding: 56px 16px 20px; }
-  .mission-title { position: static; font-size: clamp(56px, 18vw, 120px); }
-  .globe-canvas { position: relative; inset: auto; height: auto; aspect-ratio: 1; margin: -40px -16px -20px; width: calc(100% + 32px); }
-  .mission-panel { position: static; max-width: none; }
-  .mission-bar { left: 16px; right: 16px; }
-  .mission-scroll { position: static; transform: none; align-self: center; }
-}
-
 /* CRT monitor in Projects (src/crt.ts) */
 .crt { --phosphor: #e9f2ea; display: block; width: min(760px, 100%); margin: 0 auto 72px; outline: none; }
 .crt:focus-visible .crt-body { outline: 2px solid var(--ink); outline-offset: 6px; }
@@ -787,3 +747,32 @@ html { scroll-padding-top: 80px; }
 
 @media (min-width: 1100px) { .project-cards { grid-template-columns: repeat(3, 1fr); } }
 .project-card.has-shot { align-content: flex-start; }
+
+/* Console interactions */
+.console-badge { border: 0; cursor: pointer; padding: 0; transition: transform .15s, box-shadow .15s; }
+.console-badge:hover { transform: rotate(-8deg); }
+.console-badge[aria-pressed="false"] svg { fill: #555; }
+.console-badge[aria-pressed="false"]::after { content: ''; position: absolute; width: 22px; height: 2px; background: #e5383b; transform: rotate(-45deg); }
+.console-badge { position: relative; }
+.console-badge:focus-visible { outline: 2px solid var(--phos); outline-offset: 3px; }
+.key-hint {
+  position: absolute; top: 5px; left: 7px; font: 600 9px/1 var(--mono, 'IBM Plex Mono', monospace); letter-spacing: 0;
+  color: currentColor; opacity: .45; background: none; border: 0; padding: 0;
+}
+.key { transform-style: preserve-3d; will-change: transform; }
+.key.armed { outline: 2px solid var(--phos); outline-offset: 3px; box-shadow: inset 0 2px 1px rgba(255,255,255,.25), inset 0 -3px 0 rgba(0,0,0,.25), 0 6px 0 color-mix(in srgb, var(--cap), #000 55%), 0 0 22px rgba(125,255,160,.45); }
+.key.pressed { filter: brightness(.92); }
+.key.ripple::after { content: ''; position: absolute; inset: -6px; border-radius: 16px; border: 2px solid var(--phos); opacity: 0; animation: key-ripple .45s ease-out; pointer-events: none; }
+@keyframes key-ripple { from { opacity: .8; transform: scale(.9); } to { opacity: 0; transform: scale(1.15); } }
+.console-lcd .caret { display: inline-block; width: 7px; height: 12px; margin-left: 2px; background: var(--phos); vertical-align: -1px; animation: crt-caret .8s steps(1) infinite; }
+.scope-trace { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.scope-glass svg { position: relative; z-index: 2; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+.console-scope.zap .scope-glass svg { animation: scope-zap .35s steps(2) 1; }
+@keyframes scope-zap { 0% { transform: scale(1.12) skewX(-6deg); filter: drop-shadow(0 0 10px #7dffa0) drop-shadow(0 0 24px #3ddc84); } 50% { transform: scale(.96) skewX(4deg); opacity: .6; } 100% { transform: none; } }
+.console-scope.listening .scope-glass svg { transform: scale(1.06); }
+.console-hint { grid-column: 1 / -1; margin: 4px 0 0; font: 500 11px/1.4 var(--mono, 'IBM Plex Mono', monospace); letter-spacing: .08em; color: rgba(255,255,255,.4); text-transform: uppercase; }
+@media (hover: none) { .console-hint .desk { display: none; } .key-hint { display: none; } }
+@media (hover: hover) { .console-hint .touch { display: none; } }
+.console-left { width: 272px; min-width: 0; }
+@media (max-width: 640px) { .console-left { width: auto; } }
+.console-top { min-width: 0; } .console-msg { min-width: 0; flex: 1; }

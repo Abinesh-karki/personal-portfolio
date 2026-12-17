@@ -1,9 +1,7 @@
 import './styles.css';
-import { initGlobe } from './globe';
 import { initCrt } from './crt';
 import { initConsole } from './console';
 
-void initGlobe();
 initCrt();
 initConsole();
 

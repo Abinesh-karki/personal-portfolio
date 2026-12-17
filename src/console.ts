@@ -46,7 +46,33 @@ export function initConsole(): void {
   };
   const say = (text: string): void => { holding = true; type(`> ${text}`); };
   const release = (): void => { holding = false; type(idle[idleIndex]); };
-  rotate();
+
+  // Boot: the LCD starts dark, "checks" for a moment, then lights up.
+  const lcd = root.querySelector<HTMLElement>('.console-lcd')!;
+  const boot = msg.dataset.boot;
+  if (boot && !reduced) {
+    lcd.classList.add('off');
+    msg.textContent = '';
+    const bootObs = new IntersectionObserver((e) => {
+      if (!e[0].isIntersecting) return;
+      bootObs.disconnect();
+      window.setTimeout(() => {
+        lcd.classList.replace('off', 'booting');
+        holding = true;
+        type(`${boot}...`);
+        window.setTimeout(() => {
+          lcd.classList.remove('booting');
+          holding = false;
+          type(idle[0]);
+          kick(0.9, 3);
+          rotate();
+        }, 1700);
+      }, 350);
+    }, { threshold: 0.5 });
+    bootObs.observe(root);
+  } else {
+    rotate();
+  }
 
   // ---- Sound: a short synthesized key click ----
   let soundOn = localStorage.getItem('console-sound') !== 'off';
@@ -85,6 +111,11 @@ export function initConsole(): void {
   // ---- Oscilloscope trace ----
   let energy = 0;
   let freq = 2;
+  let waveOn = false;
+  let waveAmp = 0;
+  let waveFreq = 1.5;
+  const showWave = (f: number): void => { waveOn = true; waveFreq = f; scope.classList.add('wave'); };
+  const hideWave = (): void => { waveOn = false; scope.classList.remove('wave'); };
   const kick = (amount: number, f = 2 + Math.random() * 6): void => {
     energy = Math.min(1.4, energy + amount);
     freq = f;
@@ -104,19 +135,27 @@ export function initConsole(): void {
       const w = canvas.clientWidth * dpr;
       const h = canvas.clientHeight * dpr;
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-      ctx.clearRect(0, 0, w, h);
-      phase += 0.06 + energy * 0.25;
-      energy *= 0.94;
-      const amp = h * (0.03 + energy * 0.22);
-      ctx.lineWidth = 2 * dpr;
-      ctx.strokeStyle = `rgba(125,255,160,${0.35 + energy * 0.5})`;
-      ctx.shadowColor = 'rgba(125,255,160,.9)';
-      ctx.shadowBlur = 8 * dpr;
+      // Phosphor persistence: fade the last frame instead of clearing it.
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = 'rgba(0,0,0,.35)';
+      ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'source-over';
+      phase += 0.05 + energy * 0.2 + (waveOn ? 0.05 : 0);
+      energy *= 0.93;
+      waveAmp += ((waveOn ? 1 : 0) - waveAmp) * 0.12;
+      const big = h * 0.36 * waveAmp;
+      const small = h * (0.02 + energy * 0.18) * (1 - waveAmp);
+      ctx.lineWidth = 2.2 * dpr;
+      ctx.strokeStyle = `rgba(140,255,170,${0.45 + Math.min(0.5, energy * 0.5 + waveAmp * 0.45)})`;
+      ctx.shadowColor = 'rgba(125,255,160,.95)';
+      ctx.shadowBlur = 10 * dpr;
       ctx.beginPath();
-      for (let x = 0; x <= w; x += 3) {
+      for (let x = 0; x <= w; x += 2) {
         const u = x / w;
-        const y = h * 0.78 + Math.sin(u * Math.PI * 2 * freq + phase) * amp * Math.sin(u * Math.PI)
-          + (energy > 0.2 ? (Math.random() - 0.5) * energy * 6 * dpr : 0);
+        const wave = Math.sin(u * Math.PI * 2 * waveFreq - phase) * (big + energy * h * 0.05);
+        const idleY = Math.sin(u * Math.PI * 2 * freq + phase) * small * Math.sin(u * Math.PI);
+        const centre = h * (0.5 + 0.28 * (1 - waveAmp));
+        const y = centre + wave + idleY + (energy > 0.25 ? (Math.random() - 0.5) * energy * 5 * dpr : 0);
         if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
       ctx.stroke();
@@ -133,16 +172,17 @@ export function initConsole(): void {
     k.classList.add('ripple');
     click();
     kick(0.7);
+    if (!waveOn) { showWave(1.5); window.setTimeout(() => { if (!armed && !k.matches(':hover')) hideWave(); }, 900); }
   };
   const lift = (k: HTMLElement): void => k.classList.remove('pressed');
-  const disarm = (): void => { armed?.classList.remove('armed'); armed = null; scope.classList.remove('listening'); };
+  const disarm = (): void => { armed?.classList.remove('armed'); armed = null; hideWave(); };
 
   keys.forEach((k, i) => {
     const text = k.dataset.say ?? '';
-    k.addEventListener('pointerenter', () => { say(text); kick(0.15, 2 + i); scope.classList.add('listening'); });
-    k.addEventListener('pointerleave', () => { lift(k); if (!armed) { release(); scope.classList.remove('listening'); } });
-    k.addEventListener('focus', () => say(text));
-    k.addEventListener('blur', () => { lift(k); if (!armed) release(); });
+    k.addEventListener('pointerenter', () => { say(text); kick(0.15, 2 + i); showWave(1 + (i % 4) * 0.5); });
+    k.addEventListener('pointerleave', () => { lift(k); if (!armed) { release(); hideWave(); } });
+    k.addEventListener('focus', () => { say(text); showWave(1 + (i % 4) * 0.5); });
+    k.addEventListener('blur', () => { lift(k); if (!armed) { release(); hideWave(); } });
     k.addEventListener('pointerdown', () => press(k));
     k.addEventListener('pointerup', () => lift(k));
     k.addEventListener('click', () => {
@@ -176,7 +216,7 @@ export function initConsole(): void {
     disarm();
     armed = k;
     k.classList.add('armed');
-    scope.classList.add('listening');
+    showWave(1 + (keys.indexOf(k) % 4) * 0.5);
     say(`${k.dataset.say} ↵`);
   });
 }

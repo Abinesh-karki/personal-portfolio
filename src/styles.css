@@ -414,34 +414,6 @@ svg.line { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: 
 }
 
 
-/* Skills wall: words and logos with physics (src/skills-wall.ts) */
-.skills-wall {
-  position: relative; height: 520px; margin: 0 0 64px; overflow: hidden;
-  background: var(--ink); border: 1px solid var(--ink); box-shadow: 12px 12px 0 var(--grey);
-  cursor: grab; user-select: none; -webkit-user-select: none;
-}
-.skills-wall.grabbing { cursor: grabbing; }
-.wall-word, .wall-logo { position: absolute; top: 0; left: 0; will-change: transform; transform: translate(-999px, -999px); }
-.wall-word {
-  padding: 6px 18px 8px; white-space: nowrap; background: var(--light-2); color: var(--ink);
-  font-family: var(--font-ui); font-size: clamp(24px, 4.2vw, 52px); font-weight: 700; line-height: 1; letter-spacing: -.01em; text-transform: uppercase;
-}
-.wall-word-light { background: var(--white); }
-.wall-logo { display: grid; place-items: center; background: var(--white); border-radius: 12px; }
-.wall-logo svg { width: 62%; height: 62%; }
-.wall-hint {
-  position: absolute; top: 18px; left: 50%; transform: translateX(-50%); z-index: 0;
-  font-family: var(--font-ui); font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--grey);
-  pointer-events: none; white-space: nowrap;
-}
-.wall-hint-touch { display: none; }
-@media (pointer: coarse) {
-  .skills-wall { cursor: pointer; }
-  .wall-hint-fine { display: none; }
-  .wall-hint-touch { display: block; }
-}
-@media (max-width: 640px) { .skills-wall { height: 420px; margin-bottom: 48px; box-shadow: 8px 8px 0 var(--grey); } }
-
 /* Let's talk: photo grows to fill the screen on scroll (src/talk.ts) */
 .talk { --p: 0; position: relative; height: 240vh; background: var(--light-2); }
 .talk-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; }

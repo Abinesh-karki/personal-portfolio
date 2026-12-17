@@ -1,10 +1,8 @@
 import './styles.css';
-import { initSkillsWall } from './skills-wall';
 import { initTalk } from './talk';
 import { initGlobe } from './globe';
 import { initCrt } from './crt';
 
-initSkillsWall();
 initTalk();
 void initGlobe();
 initCrt();

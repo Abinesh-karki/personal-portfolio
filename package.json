@@ -16,9 +16,5 @@
     "typescript": "^7.0.2",
     "vite": "^8.4.2",
     "world-atlas": "^2.0.2"
-  },
-  "dependencies": {
-    "@types/matter-js": "^0.20.2",
-    "matter-js": "^0.20.0"
   }
 }

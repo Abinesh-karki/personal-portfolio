@@ -815,3 +815,10 @@ html { scroll-padding-top: 80px; }
 .console-stage { background: radial-gradient(70% 150px at 50% 150px, rgba(80,230,140,.75) 0, rgba(30,120,70,.45) 45%, rgba(0,0,0,0) 100%), #000; }
 @media (max-width: 640px) { .console-stage { background: radial-gradient(90% 110px at 50% 110px, rgba(80,230,140,.7) 0, rgba(30,120,70,.4) 45%, rgba(0,0,0,0) 100%), #000; } }
 @media (min-width: 641px) { .console-keys { grid-template-columns: repeat(4, 1fr); } }
+
+/* Slim contact: pitch + form, links live on the console */
+.contact-slim { display: grid; grid-template-columns: 1fr 1.25fr; gap: 48px; align-items: start; padding: 44px 44px 40px; background: var(--white); }
+.contact-slim .contact-pitch { padding-top: 6px; }
+.contact-slim .contact-form { margin: 0; }
+@media (max-width: 900px) { .contact-slim { grid-template-columns: 1fr; gap: 24px; padding: 28px 20px 24px; } }
+.contact-slim .contact-form button { justify-self: start; } .contact-slim .contact-pitch h2 { font-size: clamp(28px, 2.8vw, 38px); }

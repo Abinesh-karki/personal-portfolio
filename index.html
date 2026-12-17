@@ -55,7 +55,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
@@ -93,6 +93,32 @@
         </div>
         <div class="hero-dark">
           <img class="hero-photo" src="/photo.webp" alt="Abinesh Karki on a mountain trail in the Himalaya" width="960" height="1280" fetchpriority="high">
+        </div>
+      </section>
+      <section class="mission" aria-labelledby="mission-title">
+        <div class="mission-frame">
+          <div class="mission-bar"><span>File AK-001</span><span>Clearance: public</span></div>
+          <h2 class="mission-title" id="mission-title">Base camp</h2>
+          <canvas class="globe-canvas" aria-label="Spinning globe with a red signal over Kathmandu, Nepal, and three orbits labelled ISMS, Privacy and AppSec" role="img"></canvas>
+          <div class="mission-panel mission-origin">
+            <p class="mission-label">Origin / viewpoint</p>
+            <p class="mission-big">Kathmandu, Nepal</p>
+            <p>27.7°N 85.3°E</p>
+          </div>
+          <div class="mission-panel mission-directives">
+            <p class="mission-label">Directives</p>
+            <ol>
+              <li>Drag the globe to spin it</li>
+              <li>Find the red signal over Nepal</li>
+              <li>The orbits are what I work on</li>
+            </ol>
+          </div>
+          <div class="mission-panel mission-status">
+            <p class="mission-label">Status</p>
+            <p><span class="status-dot" aria-hidden="true"></span>Online · building Kagajapatra</p>
+            <p>ISMS intern at Nepal Realistic Solution</p>
+          </div>
+          <a class="mission-scroll" href="#about">Scroll to continue</a>
         </div>
       </section>
       <section class="section section-light" id="about">
@@ -302,6 +328,25 @@
       <section class="section section-light" id="projects">
         <div class="container">
           <h2 class="boxed-title">Projects</h2>
+          <div class="crt" tabindex="0" aria-label="Project monitor. Use the arrow keys or the buttons to change channel.">
+            <div class="crt-body">
+              <div class="crt-screen">
+                <div class="crt-content" aria-live="polite"></div>
+                <canvas class="crt-noise" aria-hidden="true"></canvas>
+                <span class="crt-scan" aria-hidden="true"></span>
+              </div>
+              <div class="crt-panel">
+                <span class="crt-brand">AK&#8209;128</span>
+                <span class="crt-channel" aria-hidden="true">CH 00</span>
+                <span class="crt-buttons">
+                  <button class="crt-prev" type="button" aria-label="Previous project">&#9664;</button>
+                  <button class="crt-next" type="button" aria-label="Next project">&#9654;</button>
+                </span>
+                <span class="crt-led" aria-hidden="true"></span>
+              </div>
+            </div>
+            <span class="crt-stand" aria-hidden="true"></span>
+          </div>
           <div class="project-cards">
             <!-- github-projects -->
           </div>

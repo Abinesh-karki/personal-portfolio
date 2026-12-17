@@ -25,6 +25,9 @@ interface Override {
   live?: string;
   icon?: string;
   last?: boolean;
+  /** Real screenshot in public/projects/, 1200x750 */
+  image?: string;
+  imageAlt?: string;
 }
 
 const icons = {
@@ -47,12 +50,16 @@ const overrides: Record<string, Override> = {
     stack: 'Python',
     blurb: 'Command-line sales, restock and invoicing system with VAT and a text-file inventory.',
     icon: icons.bottle,
+    image: '/projects/skin-care-sales.webp',
+    imageAlt: 'Terminal running the Skin Care Sales Management System, showing the inventory table',
   },
   'java-gym-management-system': {
     title: 'Gym Management System',
     stack: 'Java · Swing',
     blurb: 'Desktop app to register members on regular or premium plans and track payments.',
     icon: icons.dumbbell,
+    image: '/projects/gym-management.webp',
+    imageAlt: 'The Gym Management System window: the regular member form and its action buttons',
   },
   'personal-portfolio': {
     title: 'Portfolio',
@@ -60,6 +67,8 @@ const overrides: Record<string, Override> = {
     blurb: 'This site: a static TypeScript and Vite build deployed with GitHub Pages.',
     live: 'https://abineshkarki.com.np/',
     icon: icons.browser,
+    image: '/projects/portfolio.webp',
+    imageAlt: 'The home page of abineshkarki.com.np',
     last: true,
   },
 };
@@ -147,7 +156,12 @@ function card(repo: Repo): string {
   const link = (href: string, inner: string): string =>
     `<a href="${escape(href)}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
 
-  return `<article class="project-card">
+  const shot = extra.image
+    ? `<img class="project-shot" src="${escape(extra.image)}" alt="${escape(extra.imageAlt ?? `Screenshot of ${title}`)}" width="1200" height="750" loading="lazy">`
+    : '';
+
+  return `<article class="project-card${shot ? ' has-shot' : ''}">
+              ${shot}
               <span class="project-icon" aria-hidden="true">${extra.icon ?? icons.code}</span>
               <div class="project-card-body">
                 ${stack ? `<p class="mini-lang">${escape(stack)}</p>` : ''}

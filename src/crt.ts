@@ -3,7 +3,7 @@
 // GitHub-built cards). Switching channel shows a burst of static, then the
 // project types itself out. Auto-advances while on screen.
 
-type Channel = { title: string; stack: string; blurb: string; repo?: string; live?: string; isPrivate: boolean };
+type Channel = { title: string; shot?: string; stack: string; blurb: string; repo?: string; live?: string; isPrivate: boolean };
 
 export function initCrt(): void {
   const crt = document.querySelector<HTMLElement>('.crt');
@@ -16,6 +16,7 @@ export function initCrt(): void {
   const channels: Channel[] = [...document.querySelectorAll<HTMLElement>('#projects .project-card')].map((card) => {
     const links = [...card.querySelectorAll<HTMLAnchorElement>('.project-links a')];
     return {
+      shot: card.querySelector<HTMLImageElement>('.project-shot')?.getAttribute('src') ?? undefined,
       title: card.querySelector('h3')?.textContent?.trim() ?? 'Untitled',
       stack: card.querySelector('.mini-lang')?.textContent?.trim() ?? '',
       blurb: card.querySelector('.project-card-body > p:not(.mini-lang)')?.textContent?.trim() ?? '',
@@ -70,7 +71,8 @@ export function initCrt(): void {
       c.live ? `<a href="${c.live}" target="_blank" rel="noopener noreferrer">[ live site ]</a>` : '',
       c.isPrivate ? '<span>[ private repo ]</span>' : '',
     ].join('');
-    screen.innerHTML = `
+    const shot = c.shot ? `<img class="crt-shot" src="${c.shot}" alt="" aria-hidden="true"><span class="crt-shade"></span>` : '';
+    screen.innerHTML = `${shot}
       <p class="crt-meta">CH ${pad(n + 1)} / ${pad(channels.length)} &nbsp;·&nbsp; ${c.stack ? c.stack.toUpperCase() : 'PROJECT'}</p>
       <h3 class="crt-title"></h3>
       <p class="crt-blurb"></p>

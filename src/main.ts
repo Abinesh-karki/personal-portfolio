@@ -2,10 +2,14 @@ import './styles.css';
 import { initIntro } from './intro';
 import { initSkillsWall } from './skills-wall';
 import { initTalk } from './talk';
+import { initGlobe } from './globe';
+import { initCrt } from './crt';
 
 initIntro();
 initSkillsWall();
 initTalk();
+void initGlobe();
+initCrt();
 
 // Mobile menu
 const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');

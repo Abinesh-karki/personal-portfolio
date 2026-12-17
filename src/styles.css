@@ -412,3 +412,69 @@ svg.line { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: 
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+
+/* Lights-off intro: glowing eyes that follow the cursor (src/intro.ts) */
+.intro-active, .intro-active body { overflow: hidden; }
+.intro {
+  --mx: 50%; --my: 50%;
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+  background: radial-gradient(circle at var(--mx) var(--my), #0d0d12 0, #050507 35%, #000 70%);
+  cursor: pointer; touch-action: none;
+}
+.intro-beams {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 2.2s ease .4s;
+  background:
+    linear-gradient(118deg, transparent 38%, rgba(255,255,255,.05) 46%, transparent 54%),
+    linear-gradient(62deg, transparent 38%, rgba(255,255,255,.04) 46%, transparent 54%);
+}
+.intro-eyes { display: flex; gap: clamp(48px, 10vw, 140px); opacity: 0; transform: scale(.92); transition: opacity 1.6s ease .3s, transform 1.6s var(--ease) .3s; }
+.intro-awake .intro-eyes { opacity: 1; transform: none; }
+.intro-awake .intro-beams { opacity: 1; }
+.intro-eye {
+  position: relative; width: clamp(64px, 9vw, 120px); aspect-ratio: 2 / 1; overflow: hidden;
+  border-radius: 50% / 50%; background: radial-gradient(ellipse at 50% 45%, #fff 0, #f1f1f1 55%, #cfcfcf 100%);
+  box-shadow: 0 0 18px 4px rgba(255,255,255,.45), 0 0 60px 18px rgba(255,255,255,.12);
+  transition: transform .25s var(--ease);
+}
+.intro-pupil {
+  position: absolute; left: 50%; top: 50%; width: 40%; aspect-ratio: 1; margin: -20% 0 0 -20%;
+  border-radius: 50%; background: radial-gradient(circle at 50% 50%, #000 0 42%, #1b1b22 43% 100%);
+  will-change: transform; transition: width .25s var(--ease), margin .25s var(--ease);
+}
+.intro-glint { position: absolute; top: 22%; left: 58%; width: 16%; aspect-ratio: 1; border-radius: 50%; background: #fff; }
+.intro-lid { position: absolute; left: -4%; right: -4%; height: 52%; background: #000; transition: transform .12s ease-in; }
+.intro-lid-top { top: 0; transform: translateY(-101%); border-radius: 0 0 50% 50% / 0 0 30% 30%; }
+.intro-lid-bottom { bottom: 0; transform: translateY(101%); border-radius: 50% 50% 0 0 / 30% 30% 0 0; }
+.intro-blink .intro-lid, .intro-closed .intro-lid { transform: none; }
+.intro-closed .intro-lid { transition-duration: .2s; }
+.intro-surprised .intro-eye { transform: scale(1.12); }
+.intro-surprised .intro-pupil { width: 30%; margin: -15% 0 0 -15%; }
+
+.intro-switch {
+  position: absolute; bottom: clamp(32px, 8vh, 72px); left: 50%; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 12px; padding: 10px 18px 10px 12px;
+  border: 1px solid rgba(255,255,255,.18); border-radius: 999px; background: rgba(255,255,255,.04);
+  color: rgba(255,255,255,.7); font-family: var(--font-ui); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  white-space: nowrap; cursor: pointer; opacity: 0; transition: opacity 1s ease 1.6s, color .2s, border-color .2s;
+}
+.intro-awake .intro-switch { opacity: 1; }
+.intro-switch:hover, .intro-switch:focus-visible { color: #fff; border-color: rgba(255,255,255,.5); }
+.intro-switch-toggle { position: relative; width: 30px; height: 16px; border-radius: 999px; background: rgba(255,255,255,.15); }
+.intro-switch-toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.75); transition: transform .25s var(--ease); }
+.intro-surprised .intro-switch-toggle::after { transform: translateX(14px); background: #fff; }
+
+/* Fluorescent-tube flicker, then the room fades in */
+.intro-on { animation: intro-flicker 1.2s linear forwards; }
+.intro-on .intro-eyes, .intro-on .intro-switch, .intro-on .intro-beams { opacity: 0; transition: opacity .15s; }
+@keyframes intro-flicker {
+  0%   { background: #000; opacity: 1; }
+  8%   { background: #e6e6e6; opacity: 1; }
+  14%  { background: #000; opacity: 1; }
+  22%  { background: #d7d7d7; opacity: 1; }
+  27%  { background: #000; opacity: 1; }
+  36%  { background: #e6e6e6; opacity: .85; }
+  60%  { background: #e6e6e6; opacity: .5; }
+  80%  { background: #e6e6e6; opacity: .2; }
+  100% { background: #e6e6e6; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .intro { display: none; } }

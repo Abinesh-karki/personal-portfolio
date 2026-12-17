@@ -1,4 +1,7 @@
 import './styles.css';
+import { initIntro } from './intro';
+
+initIntro();
 
 // Mobile menu
 const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');

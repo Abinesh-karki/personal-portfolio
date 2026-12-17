@@ -1,11 +1,4 @@
 import './styles.css';
-import { initTalk } from './talk';
-import { initGlobe } from './globe';
-import { initCrt } from './crt';
-
-initTalk();
-void initGlobe();
-initCrt();
 
 // Mobile menu
 const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');

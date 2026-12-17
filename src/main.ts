@@ -1,9 +1,11 @@
 import './styles.css';
 import { initGlobe } from './globe';
 import { initCrt } from './crt';
+import { initConsole } from './console';
 
 void initGlobe();
 initCrt();
+initConsole();
 
 // Solid header once the page scrolls past the top
 const header = document.querySelector<HTMLElement>('.site-header');

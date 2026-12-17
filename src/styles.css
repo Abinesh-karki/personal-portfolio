@@ -762,3 +762,28 @@ html { scroll-padding-top: 80px; }
   .console-scope { width: 100%; max-width: 200px; justify-self: center; }
 }
 @media (prefers-reduced-motion: reduce) { .scope-glass svg, .scope-sweep, .console-led { animation: none; } }
+
+/* Site check fixes: contrast, timeline, projects grid */
+:root { --accent-ink: #c1272d; }
+.sec-num span, .skill-group::before, .work-card .work-result b { color: var(--accent-ink); }
+.section-dark .sec-num span, .sec-head-light .sec-num span { color: var(--accent); }
+.hero-role { color: #4a4a4a; }
+.project-card .mini-lang, .work-card .mini-lang { color: #5f5f5f; }
+
+/* Experience as a vertical timeline */
+#experience .timeline { position: relative; padding-left: 36px; }
+#experience .timeline::before { content: ''; position: absolute; left: 8px; top: 48px; bottom: 48px; width: 2px; background: linear-gradient(var(--accent), var(--line) 40%); }
+#experience .job { position: relative; border: 0; }
+#experience .job:last-child { border: 0; }
+#experience .job + .job { border-top: 1px dashed var(--line); }
+#experience .job::before { content: ''; position: absolute; left: -35px; top: 46px; width: 16px; height: 16px; border-radius: 50%; background: var(--paper-2); border: 2px solid var(--ink); }
+#experience .job:first-child::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 5px rgba(229,56,59,.18); animation: job-pulse 2.4s ease-in-out infinite; }
+@keyframes job-pulse { 50% { box-shadow: 0 0 0 9px rgba(229,56,59,.05); } }
+#experience .job-when { flex-direction: row; flex-wrap: wrap; align-items: center; align-content: flex-start; }
+#experience .job-when > span:first-child { flex-basis: 100%; }
+#experience .job-now { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+@media (max-width: 900px) { #experience .job::before { top: 36px; } #experience .timeline::before { top: 40px; } }
+@media (prefers-reduced-motion: reduce) { #experience .job:first-child::before { animation: none; } }
+
+@media (min-width: 1100px) { .project-cards { grid-template-columns: repeat(3, 1fr); } }
+.project-card.has-shot { align-content: flex-start; }

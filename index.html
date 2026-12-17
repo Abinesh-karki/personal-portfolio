@@ -55,7 +55,9 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=IBM+Plex+Mono:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=IBM+Plex+Mono:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Raleway:wght@400;500;600;700;800&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=IBM+Plex+Mono:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=IBM+Plex+Mono:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
@@ -93,7 +95,7 @@
           </div>
         </div>
         <div class="hero-dark">
-          <img class="hero-photo" src="/photo.webp" alt="Abinesh Karki on a mountain trail in the Himalaya" width="960" height="1280" fetchpriority="high">
+          <img class="hero-photo" src="/photo.webp" srcset="/photo-600.webp 600w, /photo.webp 960w" sizes="(max-width: 900px) 100vw, 50vw" alt="Abinesh Karki on a mountain trail in the Himalaya" width="960" height="1280" fetchpriority="high">
         </div>
       </section>
       <section class="glance" aria-label="At a glance">
@@ -140,7 +142,7 @@
 
         <div class="container about-split">
           <figure class="about-photo">
-            <img src="/about.webp" alt="Abinesh working on a laptop" width="900" height="1200" loading="lazy">
+            <img src="/about.webp" srcset="/about-480.webp 480w, /about.webp 900w" sizes="(max-width: 900px) 90vw, 400px" alt="Abinesh working on a laptop" width="900" height="1200" loading="lazy">
           </figure>
           <div class="about-facts">
             <div class="fact"><h3>Design</h3><p>I start from how people will use a system, then decide what data it needs and who gets to see it.</p></div>
@@ -154,9 +156,9 @@
           <header class="sec-head"><p class="sec-num"><span>02</span> Experience</p><h2>Where I’ve <em>worked</em></h2></header>
           <ol class="timeline">
             <li class="job">
-              <div class="job-when"><span>Aug 2026 – Present</span><span class="job-type">Internship</span></div>
+              <div class="job-when"><span>Aug 2026 – Present</span><span class="job-type job-now">Now</span><span class="job-type">Internship</span></div>
               <div class="job-body">
-                <h3>Intern</h3>
+                <h3>ISMS Intern</h3>
                 <p class="job-org">Nepal Realistic Solution Pvt. Ltd</p>
                 <p>Supporting the implementation and maintenance of Information Security Management System (ISMS) activities in line with ISO standards. Reviewing security standards, policies, controls and compliance requirements, and helping with documentation, evidence collection, risk activities and compliance monitoring. Building practical knowledge of ISO/IEC 27001 and ISO/IEC 42001.</p>
               </div>
@@ -390,7 +392,7 @@
                 <p>Have a project, idea or opportunity in security or privacy? Whether it’s a question, a collaboration or an internship, I’d be glad to hear from you.</p>
               </div>
               <div class="contact-person">
-                <img src="/photo.webp" alt="" width="96" height="96" loading="lazy">
+                <img src="/avatar.webp" alt="" width="96" height="96" loading="lazy">
                 <div>
                   <b>Abinesh Karki</b>
                   <a href="mailto:abineshkarki5@gmail.com">abineshkarki5@gmail.com</a>
@@ -432,7 +434,7 @@
                 <p class="console-lcd"><span class="console-msg" data-msgs="ISMS intern at NRS|Building Kagajapatra|Based in Kathmandu, Nepal|Open to security &amp; privacy chats">ISMS intern at NRS</span><i class="console-led"></i></p>
                 <span class="console-badge" aria-hidden="true"><svg viewBox="0 0 256 256"><path fill-rule="evenodd" d="M62 64 L62.0 64.0 L66.0 44.8 L70.0 37.3 L74.0 31.8 L78.0 27.4 L78 64 Z M83 64 L83.0 23.0 L85.8 21.0 L88.5 19.1 L91.2 17.5 L94.0 16.0 L94 64 Z M99 64 L99.0 13.7 L101.8 12.6 L104.5 11.7 L107.2 10.8 L110.0 10.1 L110 64 Z M115 64 L115.0 9.1 L117.8 8.7 L120.5 8.4 L123.2 8.1 L126.0 8.0 L126 64 Z M131 64 L131.0 8.1 L133.8 8.2 L136.5 8.5 L139.2 8.8 L142.0 9.3 L142 64 Z M147 64 L147.0 10.4 L149.8 11.1 L152.5 12.0 L155.2 13.0 L158.0 14.1 L158 64 Z M163 64 L163.0 16.5 L165.8 18.1 L168.5 19.8 L171.2 21.7 L174.0 23.8 L174 64 Z M179 64 L179.0 28.5 L182.8 32.7 L186.5 38.1 L190.2 45.4 L194.0 64.0 L194 64 Z M128 72 C178 72 202 106 202 150 L202 196 C202 212 208 222 216 230 H140 V182 H116 V230 H40 C48 222 54 212 54 196 L54 150 C54 106 78 72 128 72 Z M68 140 C84 126 108 126 118 140 L118 160 C104 150 84 150 68 140 Z M188 140 C172 126 148 126 138 140 L138 160 C152 150 172 150 188 140 Z"/></svg></span>
               </div>
-              <nav class="console-keys"><a class="key k-dark k-wide" href="#home"><span>HOME</span></a><a class="key k-ice" href="https://github.com/Abinesh-karki" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><span>GH</span></a><a class="key k-blue" href="https://www.linkedin.com/in/abinesh-karki-27a807218/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><span>IN</span></a><a class="key k-sand" href="mailto:abineshkarki5@gmail.com" aria-label="Email"><span>@</span></a><a class="key k-dark k-wide" href="#contact-form" aria-label="Write a message"><span>SAY HI</span></a><a class="key k-sunset" href="https://www.instagram.com/abinesh.karki/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><span>IG</span></a><a class="key k-dark k-wide" href="/Abinesh_Karki_CV.pdf" download aria-label="Download CV"><span>GET CV</span></a><a class="key k-red" href="/downloads/Kagajapatra-1.0.18.apk" download aria-label="Download the Kagajapatra app"><span>APP</span></a><a class="key k-pink" href="https://kagajapatra.com/" target="_blank" rel="noopener noreferrer" aria-label="Kagajapatra website"><span>KP</span></a></nav>
+              <nav class="console-keys"><a class="key k-dark k-wide" href="#home"><span>HOME</span></a><a class="key k-ice" href="https://github.com/Abinesh-karki" target="_blank" rel="noopener noreferrer"><span>GH</span><span class="sr-only"> GitHub</span></a><a class="key k-blue" href="https://www.linkedin.com/in/abinesh-karki-27a807218/" target="_blank" rel="noopener noreferrer"><span>IN</span><span class="sr-only"> LinkedIn</span></a><a class="key k-sand" href="mailto:abineshkarki5@gmail.com"><span>@</span><span class="sr-only"> Email</span></a><a class="key k-dark k-wide" href="#contact-form"><span>SAY HI</span><span class="sr-only"> Write a message</span></a><a class="key k-sunset" href="https://www.instagram.com/abinesh.karki/" target="_blank" rel="noopener noreferrer"><span>IG</span><span class="sr-only"> Instagram</span></a><a class="key k-dark k-wide" href="/Abinesh_Karki_CV.pdf" download><span>GET CV</span><span class="sr-only"> Download CV</span></a><a class="key k-red" href="/downloads/Kagajapatra-1.0.18.apk" download><span>APP</span><span class="sr-only"> Download the Kagajapatra app</span></a><a class="key k-pink" href="https://kagajapatra.com/" target="_blank" rel="noopener noreferrer"><span>KP</span><span class="sr-only"> Kagajapatra website</span></a></nav>
             </div>
             <div class="console-grille" aria-hidden="true"></div>
             <div class="console-scope" aria-hidden="true">

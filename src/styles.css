@@ -673,3 +673,15 @@ html { scroll-padding-top: 80px; }
 }
 .contact-title { display: none; }
 .contact-links { margin-top: 0; }
+
+/* Real app screenshot inside the phone frame */
+.phone-real { width: min(240px, 72%); padding: 10px 8px 12px; }
+.phone-real .phone-notch { margin-bottom: 8px; }
+.phone-shot { display: block; width: 100%; height: auto; aspect-ratio: 540 / 1099; object-fit: cover; object-position: top; border-radius: 22px; border: 1px solid var(--line, #d6d4cc); }
+
+/* Project screenshot behind the text on the CRT */
+.crt-shot { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: top; filter: grayscale(.2) contrast(1.05) brightness(.85) sepia(.2) hue-rotate(60deg); opacity: .95; }
+.crt-shot + .crt-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgba(5,8,6,.05) 0, rgba(5,8,6,.35) 30%, rgba(5,8,6,.9) 58%, rgba(5,8,6,.96) 100%); }
+.crt-content:has(.crt-shot) { justify-content: flex-end; }
+.crt-content { isolation: isolate; }
+@media (max-width: 640px) { .crt-shot + .crt-shade { background: linear-gradient(to bottom, rgba(5,8,6,.1) 0, rgba(5,8,6,.88) 34%, rgba(5,8,6,.96) 100%); } }

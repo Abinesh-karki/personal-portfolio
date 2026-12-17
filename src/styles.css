@@ -776,3 +776,42 @@ html { scroll-padding-top: 80px; }
 .console-left { width: 272px; min-width: 0; }
 @media (max-width: 640px) { .console-left { width: auto; } }
 .console-top { min-width: 0; } .console-msg { min-width: 0; flex: 1; }
+
+/* Console v3: dark stage with a green horizon, taller caps, wave scope */
+.console-stage {
+  position: relative; margin-top: 56px; padding: 120px 28px 28px; border-radius: 22px; overflow: hidden;
+  background: radial-gradient(120% 70% at 50% 100%, rgba(61,220,132,.55) 0, rgba(22,90,52,.35) 32%, rgba(0,0,0,0) 62%), #000;
+}
+.console-stage .console { margin-top: 0; }
+.console::before { display: none; }
+.console-keys { padding: 10px; margin: -10px; border-radius: 16px; background: #0a0a0b; box-shadow: inset 0 3px 10px rgba(0,0,0,.9), inset 0 -1px 0 rgba(255,255,255,.06); }
+.console-left { width: 292px; }
+.key {
+  border-radius: 12px 12px 10px 10px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--cap), #fff 26%) 0, color-mix(in srgb, var(--cap), #fff 6%) 45%, var(--cap) 100%);
+  box-shadow:
+    inset 0 2px 1px rgba(255,255,255,.35), inset 0 -2px 2px rgba(0,0,0,.18),
+    0 4px 0 color-mix(in srgb, var(--cap), #000 25%), 0 9px 0 color-mix(in srgb, var(--cap), #000 55%),
+    0 14px 16px rgba(0,0,0,.65);
+  transition: transform .07s ease-out, box-shadow .07s ease-out, filter .15s;
+}
+.key:hover { transform: translateY(-1px); }
+.key:active, .key.pressed {
+  transform: translateY(7px);
+  box-shadow: inset 0 2px 1px rgba(255,255,255,.25), inset 0 -2px 2px rgba(0,0,0,.2), 0 1px 0 color-mix(in srgb, var(--cap), #000 25%), 0 2px 0 color-mix(in srgb, var(--cap), #000 55%), 0 4px 6px rgba(0,0,0,.6);
+}
+.k-sunset { background: linear-gradient(160deg, #ffc15e, #f6743c 35%, #e8495b 65%, #b8227b); }
+.scope-glass svg { transition: opacity .18s, transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+.console-scope.wave .scope-glass svg { opacity: 0; transform: scale(.85); }
+.console-lcd.off { color: rgba(125,255,160,.25); text-shadow: none; }
+.console-lcd.off .console-led { background: #1d2a21; box-shadow: none; animation: none; }
+.console-lcd.booting { color: rgba(125,255,160,.55); }
+.console-lcd.booting .console-led { animation: console-blink .25s steps(1) infinite; }
+@media (max-width: 640px) {
+  .console-stage { padding: 80px 12px 12px; margin-left: -8px; margin-right: -8px; }
+  .console-left { width: auto; }
+  .console-keys { margin: 0; }
+}
+.console-stage { background: radial-gradient(70% 150px at 50% 150px, rgba(80,230,140,.75) 0, rgba(30,120,70,.45) 45%, rgba(0,0,0,0) 100%), #000; }
+@media (max-width: 640px) { .console-stage { background: radial-gradient(90% 110px at 50% 110px, rgba(80,230,140,.7) 0, rgba(30,120,70,.4) 45%, rgba(0,0,0,0) 100%), #000; } }
+@media (min-width: 641px) { .console-keys { grid-template-columns: repeat(4, 1fr); } }

@@ -491,7 +491,7 @@ svg.line { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: 
 .cert-list a:hover { transform: translateY(-2px); box-shadow: 6px 6px 0 var(--ink); }
 .cert-list a span { text-decoration: underline; text-underline-offset: 3px; }
 
-.work-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.work-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
 .work-card { display: flex; flex-direction: column; gap: 10px; padding: 30px 28px; background: var(--white); }
 .work-card h3 { font-size: 22px; font-weight: 800; line-height: 1.2; }
 .work-card > p:not(.mini-lang) { color: var(--ink-2); font-size: 16px; line-height: 1.6; }

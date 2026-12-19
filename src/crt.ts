@@ -1,5 +1,5 @@
 // Retro CRT monitor in the Projects section. Each "channel" is one of the
-// project cards below it (read from the page, so it stays in sync with the
+// project cards below it plus the Security work cards (read from the page, so it stays in sync with the
 // GitHub-built cards). Switching channel shows a burst of static, then the
 // project types itself out. Auto-advances while on screen.
 
@@ -25,6 +25,17 @@ export function initCrt(): void {
       isPrivate: !!card.querySelector('.private-repo'),
     };
   });
+  // Security work cards (audit, Secure Bank, event log, cipher) are channels too.
+  for (const card of document.querySelectorAll<HTMLElement>('#security-work .work-card')) {
+    const link = card.querySelector<HTMLAnchorElement>('a.work-link');
+    channels.push({
+      title: card.querySelector('h3')?.textContent?.trim() ?? 'Untitled',
+      stack: card.querySelector('.mini-lang')?.textContent?.trim() ?? '',
+      blurb: card.querySelector('p:not(.mini-lang):not(.work-result)')?.textContent?.trim() ?? '',
+      repo: link?.href,
+      isPrivate: false,
+    });
+  }
   if (!channels.length) {
     crt.hidden = true;
     return;

@@ -54,34 +54,6 @@ if ('IntersectionObserver' in window && sections.length) {
   sections.forEach((section) => observer.observe(section));
 }
 
-// Kagajapatra consent demo in the Working on card
-const vault = document.querySelector<HTMLElement>('.build-card .vault-window');
-if (vault) {
-  const result = vault.querySelector<HTMLElement>('.access-result');
-  const kycState = vault.querySelector<HTMLElement>('.kyc-state');
-  const messages: Record<string, [string, string]> = {
-    allowed: ['Shared with Sample Bank Ltd. until tomorrow. Logged in access history.', 'Shared · expires in 24 h'],
-    declined: ['Request declined. Nothing was shared.', 'Consent required'],
-  };
-  const initial = result?.textContent ?? '';
-
-  vault.querySelectorAll<HTMLButtonElement>('[data-choice]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const choice = button.dataset.choice ?? '';
-      vault.dataset.state = choice;
-      if (result) result.textContent = messages[choice][0];
-      if (kycState) kycState.textContent = messages[choice][1];
-      vault.querySelector<HTMLButtonElement>('.access-reset')?.focus();
-    });
-  });
-  vault.querySelector('.access-reset')?.addEventListener('click', () => {
-    delete vault.dataset.state;
-    if (result) result.textContent = initial;
-    if (kycState) kycState.textContent = 'Consent required';
-    vault.querySelector<HTMLButtonElement>('[data-choice="allowed"]')?.focus();
-  });
-}
-
 // Fill progress bars when they scroll into view
 const bars = document.querySelectorAll<HTMLElement>('.progress');
 if ('IntersectionObserver' in window) {

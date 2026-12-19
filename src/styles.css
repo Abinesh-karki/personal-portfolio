@@ -496,6 +496,7 @@ svg.line { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: 
 .work-card h3 { font-size: 22px; font-weight: 800; line-height: 1.2; }
 .work-card > p:not(.mini-lang) { color: var(--ink-2); font-size: 16px; line-height: 1.6; }
 .work-card .work-result { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--light); color: var(--ink); }
+.work-card .work-link { align-self: flex-start; margin-top: 4px; }
 @media (max-width: 1024px) { .work-cards { grid-template-columns: 1fr; } }
 
 .case-study { display: grid; gap: 16px; margin: 4px 0 0; }

@@ -51,7 +51,7 @@ vite.config.ts           Build inputs and the partials plugin
 .github/workflows/       GitHub Pages deploy workflow
 ```
 
-The hero photo is `public/photo.webp`, the About photo is `public/about.webp`, and the link preview image is `public/og-mountain.jpg` (1200×630). Skill logos are from [Simple Icons](https://simpleicons.org/) (CC0).
+The hero photo is `public/abinesh-karki-mountain.webp`, the About photo is `public/about.webp`, and the link preview image is `public/og-mountain.jpg` (1200×630). Skill logos are from [Simple Icons](https://simpleicons.org/) (CC0).
 
 ## Deployment
 

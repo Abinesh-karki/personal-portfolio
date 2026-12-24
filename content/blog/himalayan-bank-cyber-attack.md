@@ -12,9 +12,9 @@ Most of the cyber-fraud stories we hear in Nepal follow the same pattern: someon
 
 ## What happened
 
-Banking Khabar reports that during a cyber attack on Kartik 13, roughly Rs 2.7 crore was moved into various accounts using Himalayan Bank's own system. Attackers got unauthorized access to the bank's digital system, and investigators suspect an international hacker group linked to Cambodia.
+Banking Khabar reports that during a cyber attack on Kartik 13, roughly Rs 2.7 crore was moved into various accounts using Himalayan Bank's own system. The attackers gained unauthorized access to the bank's digital system, and investigators suspect an international hacker group linked to Cambodia.
 
-The bank's reaction is worth noting. After it spotted unusual transactions, it took its core banking system offline, and that helped stop further losses. Taking core banking down is a painful decision for any bank, and in this case it probably limited the damage.
+The bank's response is worth noting. After spotting unusual transactions, it took its core banking system offline, which helped stop further losses. Taking core banking down is a painful decision for any bank, and in this case it probably limited the damage.
 
 ## How the money was moved
 
@@ -28,7 +28,7 @@ The bank is running an internal review, while police look into the accounts used
 
 ## Five lessons for Nepal's banks
 
-**1. Detection speed decides the size of the loss.** The losses stopped once someone noticed the abnormal activity. Every minute between the first fraudulent transfer and containment costs money. Real-time anomaly detection on outbound transfers belongs at the centre of a bank's security, not on the edges. That means flagging unusual volumes, new beneficiaries, odd hours and fast fan-out to many accounts.
+**1. Detection speed decides the size of the loss.** The losses stopped once someone noticed the abnormal activity. Every minute between the first fraudulent transfer and containment costs money. Real-time anomaly detection on outbound transfers belongs at the centre of a bank's security, not on the edges. That means flagging unusual volumes, new beneficiaries, odd hours and money quickly spreading to many accounts.
 
 **2. Protect the inside, not just the perimeter.** When attackers act through the bank's own system, firewalls and antivirus aren't enough. Banks need privileged access management, mandatory MFA on administrative and payment paths, least-privilege roles, and maker-checker approval on high-value transfers. That way a single compromised credential can't move crores.
 
@@ -46,6 +46,6 @@ If someone asks you to "receive money for them" in your account, or offers you a
 
 Nepal's banking sector is going digital fast, with mobile banking, QR payments and instant transfers. That convenience is real, but attackers follow the money, and they are organised and international. Our security maturity, regulation and awareness have to grow as fast as our digital adoption.
 
-As someone studying ethical hacking and digital investigation, I see this incident as a real-world case study of everything we learn in theory: access control, monitoring, incident response and forensics. The difference is that here the cost is measured in crores.
+As someone studying ethical hacking and digital investigation, I see this incident as a real-world case study of what we learn in theory: access control, monitoring, incident response and forensics. The difference is that here the cost is measured in crores.
 
 _Note: This article is based on publicly reported information (Banking Khabar), and the investigation is still ongoing. Details may change as more facts come out._

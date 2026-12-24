@@ -1,0 +1,45 @@
+name: Publish a blog post
+description: Fill this in and the post appears on the website by itself
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Post the article on LinkedIn first, then copy it in here. The title above becomes the title of the post. The post goes live a few minutes after you press **Create**. To change it later, edit this issue.
+
+        Only posts by the owner of this repository are published.
+  - type: input
+    id: linkedin
+    attributes:
+      label: LinkedIn link
+      description: The address of the article on LinkedIn. The post links back to it. Leave it empty if the article is only for the website.
+      placeholder: https://www.linkedin.com/pulse/...
+  - type: input
+    id: description
+    attributes:
+      label: Short description
+      description: One sentence for the blog list, Google and link previews. Leave it empty to use the start of the article.
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      placeholder: ISO 27001, Audit
+  - type: upload
+    id: cover
+    attributes:
+      label: Cover picture
+      description: A wide picture works best. It is cropped to 16:9.
+    validations:
+      required: false
+      accept: ".png,.jpg,.jpeg,.webp"
+  - type: input
+    id: cover-alt
+    attributes:
+      label: What the cover shows
+      placeholder: A padlock on a circuit board
+  - type: textarea
+    id: text
+    attributes:
+      label: Article text
+      description: Paste or write the article. Put "## " in front of a line to make it a heading. You can drop pictures in here too.
+    validations:
+      required: true

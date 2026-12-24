@@ -29,9 +29,12 @@ title: Post title
 description: One sentence for Google and link previews
 date: 2026-12-24
 tags: ISO 27001, Audit
+source: https://www.linkedin.com/pulse/...
 draft: true
 ---
 ```
+
+`source` is optional and adds a "First published on" link.
 
 A post with `draft: true` shows only in `npm run dev`. Remove that line to publish it. The blog page, home page and sitemap update by themselves.
 

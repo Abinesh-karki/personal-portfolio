@@ -914,6 +914,8 @@ html { scroll-padding-top: 80px; }
 .post-body a { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
 .post-body pre { padding: 18px; overflow-x: auto; background: var(--ink); color: var(--paper); font-size: 15px; }
 .post-body code { font-family: var(--mono); font-size: .92em; }
+.post-source { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-2); }
+.post-source a { text-decoration: underline; text-underline-offset: 3px; }
 .post-body img { height: auto; }
 
 @media (min-width: 1201px) { .nav-links { gap: 24px; } }

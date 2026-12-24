@@ -6,6 +6,7 @@
 //   description: One sentence for Google and link previews
 //   date: 2026-12-24
 //   tags: ISO 27001, Audit
+//   source: https://…  (optional: where it was first published, linked under the post)
 //   draft: true        (optional: only visible in `npm run dev` or with SHOW_DRAFTS=1)
 //   ---
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -13,7 +14,7 @@ import { resolve } from 'node:path';
 import { marked } from 'marked';
 import type { Plugin } from 'vite';
 
-export type Post = { slug: string; title: string; description: string; date: string; tags: string[]; draft: boolean; html: string; minutes: number };
+export type Post = { slug: string; title: string; description: string; date: string; tags: string[]; draft: boolean; source: string; html: string; minutes: number };
 
 const ROOT = import.meta.dirname;
 const CONTENT = resolve(ROOT, 'content/blog');
@@ -40,6 +41,7 @@ function parse(file: string): Post {
     date: meta.date,
     tags: (meta.tags ?? '').split(',').map((tag) => tag.trim()).filter(Boolean),
     draft: meta.draft === 'true',
+    source: /^https:\/\//.test(meta.source ?? '') ? meta.source : '',
     html: marked.parse(match[2], { async: false }),
     minutes: Math.max(1, Math.round(match[2].split(/\s+/).length / 200)),
   };
@@ -103,6 +105,7 @@ function postPage(post: Post): string {
             ${post.tags.length ? `<ul class="post-tags">${post.tags.map((tag) => `<li>${escapeHtml(tag)}</li>`).join('')}</ul>` : ''}
           </header>
           <div class="post-body">${post.html}</div>
+          ${post.source ? `<p class="post-source">First published on <a href="${escapeHtml(post.source)}" target="_blank" rel="noopener noreferrer">${/^https:\/\/www\.linkedin\.com\//.test(post.source) ? 'LinkedIn' : escapeHtml(new URL(post.source).hostname)}</a>.</p>` : ''}
         </div>
       </article>
     </main>

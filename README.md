@@ -34,7 +34,7 @@ draft: true
 ---
 ```
 
-`source` is optional and adds a "First published on" link.
+`source` is optional and adds a "First published on" link. For a LinkedIn video, add `video:` with the address from LinkedIn's "Embed this post" option.
 
 A post with `draft: true` shows only in `npm run dev`. Remove that line to publish it. The blog page, home page and sitemap update by themselves.
 

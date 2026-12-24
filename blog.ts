@@ -7,6 +7,7 @@
 //   date: 2026-12-24
 //   tags: ISO 27001, Audit
 //   source: https://…  (optional: where it was first published, linked under the post)
+//   video: https://www.linkedin.com/embed/feed/update/urn:li:activity:…  (optional: LinkedIn video above the text)
 //   draft: true        (optional: only visible in `npm run dev` or with SHOW_DRAFTS=1)
 //   ---
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -14,7 +15,7 @@ import { resolve } from 'node:path';
 import { marked } from 'marked';
 import type { Plugin } from 'vite';
 
-export type Post = { slug: string; title: string; description: string; date: string; tags: string[]; draft: boolean; source: string; html: string; minutes: number };
+export type Post = { slug: string; title: string; description: string; date: string; tags: string[]; draft: boolean; source: string; video: string; html: string; minutes: number };
 
 const ROOT = import.meta.dirname;
 const CONTENT = resolve(ROOT, 'content/blog');
@@ -42,6 +43,7 @@ function parse(file: string): Post {
     tags: (meta.tags ?? '').split(',').map((tag) => tag.trim()).filter(Boolean),
     draft: meta.draft === 'true',
     source: /^https:\/\//.test(meta.source ?? '') ? meta.source : '',
+    video: /^https:\/\/www\.linkedin\.com\/embed\//.test(meta.video ?? '') ? meta.video : '',
     html: marked.parse(match[2], { async: false }),
     minutes: Math.max(1, Math.round(match[2].split(/\s+/).length / 200)),
   };
@@ -53,7 +55,7 @@ export function loadPosts(showDrafts: boolean): Post[] {
     .filter((file) => file.endsWith('.md'))
     .map(parse)
     .filter((post) => showDrafts || !post.draft)
-    .sort((a, b) => b.date.localeCompare(a.date));
+    .sort((a, b) => b.date.localeCompare(a.date) || b.slug.localeCompare(a.slug));
 }
 
 export const postFile = (post: Post): string => resolve(ROOT, `blog/${post.slug}/index.html`);
@@ -62,7 +64,7 @@ const longDate = (date: string): string =>
   new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 const byline = (post: Post): string =>
-  `${post.draft ? '<span class="post-draft">Draft</span> ' : ''}<time datetime="${post.date}">${longDate(post.date)}</time> · ${post.minutes} min read`;
+  `${post.draft ? '<span class="post-draft">Draft</span> ' : ''}<time datetime="${post.date}">${longDate(post.date)}</time> · ${post.video ? 'Video' : `${post.minutes} min read`}`;
 
 const postCard = (post: Post): string => `<article class="post-card">
               <p class="post-meta">${byline(post)}</p>
@@ -104,7 +106,7 @@ function postPage(post: Post): string {
             <p class="sec-sub">${escapeHtml(post.description)}</p>
             ${post.tags.length ? `<ul class="post-tags">${post.tags.map((tag) => `<li>${escapeHtml(tag)}</li>`).join('')}</ul>` : ''}
           </header>
-          <div class="post-body">${post.html}</div>
+          <div class="post-body">${post.video ? `<iframe class="post-video" src="${escapeHtml(post.video)}" title="Video: ${escapeHtml(post.title)}" loading="lazy" allowfullscreen></iframe>` : ''}${post.html}</div>
           ${post.source ? `<p class="post-source">First published on <a href="${escapeHtml(post.source)}" target="_blank" rel="noopener noreferrer">${/^https:\/\/www\.linkedin\.com\//.test(post.source) ? 'LinkedIn' : escapeHtml(new URL(post.source).hostname)}</a>.</p>` : ''}
         </div>
       </article>

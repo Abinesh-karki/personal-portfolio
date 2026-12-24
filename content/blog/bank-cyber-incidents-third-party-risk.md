@@ -10,15 +10,15 @@ source: https://www.linkedin.com/pulse/bank-cyber-incidents-doubled-2026-weak-po
 
 Two numbers from Europe's banking supervisor deserve attention from anyone working in security: 90 and 40%.
 
-The first is a count. Supervised banks notified the European Central Bank of 90 cyber incidents in 2026, against 45 in 2025, and the second half of the year saw the steepest climb.
+The first is a count. Supervised banks notified the European Central Bank of 90 cyber incidents in 2026, compared with 45 in 2025. The steepest climb came in the second half of the year.
 
-The second is about where problems begin. Outside providers played a part in roughly two in five operational incidents.
+The second is about where problems begin. Outside providers were involved in roughly two in five operational incidents.
 
 ## What is driving the rise
 
-ECB Supervisory Board member Anneli Tuominen points to progress in artificial intelligence. She also worries about criminals who pair it with hacking skills and crypto, because money moved through several banks and then converted can become impossible to follow.
+ECB Supervisory Board member Anneli Tuominen points to progress in artificial intelligence. She also worries about criminals who pair it with hacking skills and crypto, because money that moves through several banks and is then converted can become impossible to trace.
 
-The attack on the French group Crédit Mutuel Arkéa shows the stakes: prosecutors' early estimate of the losses is €220 million.
+The attack on the French group Crédit Mutuel Arkéa shows the stakes: prosecutors' early estimate puts the losses at €220 million.
 
 One caution: these are reported incidents. Better detection or reporting could account for part of the increase.
 

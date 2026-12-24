@@ -1,5 +1,5 @@
 ---
-title: Microsoft’s 2026 Wake Up Call: Trust, Resilience, and the Cloud
+title: Microsoft’s 2026 Wake-Up Call: Trust, Resilience, and the Cloud
 description: Two big Microsoft events from 2026, a vendor compromise and an outage, and the lessons organizations can take from them.
 date: 2026-11-23
 tags: Cloud security, Microsoft 365, Third-party risk
@@ -8,21 +8,41 @@ coverAlt: Cloud security illustration with risks, threats and challenges
 source: https://www.linkedin.com/pulse/microsofts-2026-wake-up-call-trust-resilience-cloud-abinesh-karki-xqooc/
 ---
 
-In the last couple of years, Microsoft has been undertaking a security campaign and a service outage, reflecting the dangers of both working with trusted partners and building our own systems.
+In late 2026, two events tested trust in Microsoft's cloud: an attack campaign that reached customers through a trusted vendor, and a major service outage. Together they show the risks of relying on partners and the risks inside our own systems.
 
-Microsoft has detected a campaign known as Storm-0940, which is associated with a Chinese threat actor, in October 2026. Attackers exploited trusted third-party ConnectWise Cloud Backup to target Microsoft 365 environments. Microsoft indicated that ARTEX, an agentic AI tool, was used to assist in some of the activities that involved automating aspects of the operation, such as password spraying and password abuse of application permissions. It is said that over 2,250 customers' tenants were targeted.
+## When a trusted vendor becomes the way in
 
-The campaign underscores a challenging reality of cybersecurity: a vendor can wreak havoc on an organization's security by having the right permissions. A backup integration could require wide access to perform its task. If it becomes compromised or if its application identity is breached, an attacker can proceed without the familiar signs of an employee signing in, as he/she would be able to act through this trusted connection. Multifactor authentication is needed but isn't enough for all app to app connections.
+In October 2026, Microsoft reported a campaign by Storm-0940, a threat actor it associates with China. The attackers abused a trusted third-party product, ConnectWise Cloud Backup, to target Microsoft 365 environments. Microsoft said they used ARTEX, an agentic AI tool, to automate parts of the operation, such as password spraying and the abuse of application permissions. More than 2,250 customer tenants were targeted.
 
-Microsoft's reply was to publish threat intelligence, enhance Defender detections to include role changes, and encourage administrators to disable impacted ConnectWise integrations and evaluate service principals. While these are practical steps, organizations should consider them within a broader response: Identify all third-party applications accessing Microsoft 365, ensure that the permissions they have still need to access the data, and monitor the changes in app roles and credentials. Just as employee access should be reviewed, so should be vendor access.
+The campaign highlights a hard truth about cybersecurity: a vendor with the right permissions can put an organization's security at risk. A backup integration may need broad access to do its job. If the integration or its application identity is compromised, an attacker can act through that trusted connection without the familiar signs of an employee signing in. Multifactor authentication is necessary, but it doesn't protect every app-to-app connection.
 
-A separate event was to soon challenge Microsoft's resilience. A long dormant software defect in networking gateway servers caused a huge outage in Microsoft 365 services from November 12. Microsoft blamed the incident on a change in their code in July and a decrease in gateway capacity. Waves of reconnection requests piled on as the servers were re-starting, making recovery more difficult. Microsoft has indicated that there was no cyber attack to cause the outage.
+Microsoft responded by publishing threat intelligence, sharing Defender detections that cover role changes, and advising administrators to disable affected ConnectWise integrations and review service principals. These are practical steps, but organizations should make them part of a broader response:
 
-Stabilizing the service was the focus of the response. Microsoft extended email delivery timeouts to allow email messages more time to arrive, disabled automated traffic routing to provide gateway servers with time to recover and deployed a code fix. The incident also brought the concept of phishing to the forefront in this case, an attempt was made to use the confusion with the fake “Outage Notification” links as an opportunity for social engineering, illustrating how a service disruption can be a social engineering opportunity.
+- Identify every third-party application that can access Microsoft 365.
+- Check that each one still needs the permissions it has.
+- Monitor changes to app roles and credentials.
 
-Though they were caused by different events, they both bring up a similar point to be resilient, the two factors of access and failure need to be controlled. Security teams should balance incorporating third-party integration with limiting privileged access, then audit and remove unused app permissions, and notify if access is granted or roles change unexpectedly. IT operations (ITOPs) teams should validate system performance in conditions of decreased capacity, traffic changes, and restart services. It's also important for organizations to have a clear message and have an established trusted status page that employees can rely on during an incident.
+Vendor access should be reviewed just as employee access is.
 
-The October campaign by Microsoft demonstrates a familiar path to attack. This November outage demonstrated that an unnoticed fault coupled with a capacity shortage can create an extensive disruption. As a team, they remind organizations that cloud security isn't solely about intrusion. It also involves understanding who and what is in your environment, planning for failure and supporting others to remain calm when things are under pressure.
+## When the service itself fails
+
+A separate event soon tested Microsoft's resilience. On November 12, a long-dormant software defect in networking gateway servers caused a huge outage across Microsoft 365 services. Microsoft traced it to a code change made in July, combined with reduced gateway capacity. As the servers restarted, waves of reconnection requests piled up and slowed the recovery. Microsoft said the outage was not caused by a cyber attack.
+
+The response focused on stabilizing the service. Microsoft extended email delivery timeouts so that delayed messages had more time to arrive, disabled some automated traffic routing to give the gateway servers time to recover, and deployed a code fix.
+
+Attackers also took advantage of the confusion. A phishing campaign sent fake "Outage Notification" messages, which shows how quickly a service disruption can become a social engineering opportunity.
+
+## What organizations can learn
+
+The two events had different causes, but they point to the same lesson: to be resilient, organizations need to control both access and failure.
+
+**Security teams** should limit the privileges given to third-party integrations, audit and remove unused app permissions, and set alerts for unexpected access grants or role changes.
+
+**IT operations teams** should test how systems perform with reduced capacity, sudden changes in traffic and service restarts.
+
+**Everyone** needs clear communication during an incident, including a trusted status page that employees know to check.
+
+The October campaign followed a familiar path of attack. The November outage showed that an unnoticed fault, combined with a capacity shortage, can cause widespread disruption. Together, they remind us that cloud security isn't only about stopping intrusions. It also means knowing who and what is in your environment, planning for failure and helping people stay calm under pressure.
 
 ## Sources
 

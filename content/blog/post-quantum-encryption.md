@@ -12,7 +12,7 @@ Almost everything we do online is protected by RSA or elliptic-curve cryptograph
 
 Nobody has built that computer yet, and estimates of when someone will range widely. So it's fair to ask why anyone should worry now.
 
-The reason is that encrypted traffic can be recorded today and broken later. Security people call this "harvest now, decrypt later." If someone is storing your VPN traffic in 2026 and gets a capable quantum machine in 2035, whatever was in that traffic is readable in 2035. For a chat message that probably doesn't matter. For medical records, state secrets or a company's research, it matters a great deal, because that kind of data has to stay private for decades.
+The reason is that encrypted traffic can be recorded today and broken later. Security people call this "harvest now, decrypt later." If someone is storing your VPN traffic in 2026 and gets a capable quantum machine in 2035, whatever was in that traffic becomes readable then. For a chat message that probably doesn't matter. For medical records, state secrets or a company's research, it matters a great deal, because that kind of data has to stay private for decades.
 
 Michele Mosca put it as a simple inequality. Add how long your data needs to stay secret to how long it will take you to switch algorithms. If that total is longer than the time until quantum computers arrive, you have a problem already.
 
@@ -20,7 +20,7 @@ Michele Mosca put it as a simple inequality. Add how long your data needs to sta
 
 The name confuses people, so I'll be clear: post-quantum cryptography doesn't use quantum computers. These are normal algorithms that run on the laptops and servers we already have. What changes is the underlying math. Most of the new schemes rely on lattice problems, which nobody knows how to solve efficiently with either classical or quantum machines. Others are built only from hash functions, or from error-correcting codes that have been studied since the late 1970s.
 
-Some candidates didn't survive the evaluation. SIKE was considered promising until 2022, when researchers broke it in about an hour on a single ordinary computer. I find that reassuring, oddly, because it shows the review process works.
+Some candidates didn't survive the evaluation. SIKE was considered promising until 2022, when researchers broke it in about an hour on a single ordinary computer. Oddly, I find that reassuring, because it shows the review process works.
 
 ## The standards exist now
 
@@ -42,4 +42,4 @@ If I were responsible for this at a company, I'd start with an inventory of wher
 
 The longer-term goal is crypto-agility: building systems where swapping an algorithm doesn't mean rewriting the application. We'll need that again someday, whether or not quantum computers ever show up.
 
-I'm finishing a degree in networking and security, and this is the topic that has changed my sense of how fast "secure" can stop meaning secure.
+I'm finishing a degree in networking and security, and this topic has changed my sense of how quickly "secure" can stop meaning secure.

@@ -3,6 +3,8 @@ title: Post-quantum encryption, and why I think we're already late
 description: How the new NIST standards work, how hybrid key exchange already protects your browser, and where I'd start a migration.
 date: 2026-12-09
 tags: Post-quantum cryptography, Encryption, Network security
+cover: /blog/post-quantum.jpg
+coverAlt: Glowing padlock on a circuit board surrounded by binary code
 source: https://www.linkedin.com/pulse/post-quantum-encryption-why-i-think-were-already-late-abinesh-karki-ibsvc/
 ---
 
@@ -25,6 +27,8 @@ Some candidates didn't survive the evaluation. SIKE was considered promising unt
 NIST ran a public competition starting in 2016. In August 2024 it published the first three standards: ML-KEM (FIPS 203) for key exchange, ML-DSA (FIPS 204) for signatures, and SLH-DSA (FIPS 205), a hash-based signature scheme meant as a conservative fallback. Falcon is being standardized as FN-DSA, and in 2025 NIST picked HQC as a second key-exchange option based on different math, in case lattices turn out to have a weakness.
 
 You're probably already using some of this. Chrome, Firefox and Cloudflare support hybrid key exchange that pairs X25519 with ML-KEM, and Signal and iMessage have both added post-quantum protection.
+
+![How a hybrid key exchange works: the client sends an X25519 and an ML-KEM public key, the server makes two secrets and replies, the client recovers the same secrets, and both sides mix them into one session key](/blog/hybrid-key-exchange.jpg)
 
 ## The hard part is migration
 

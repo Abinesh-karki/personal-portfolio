@@ -3,6 +3,8 @@ title: Rs 2.7 Crore Out the Door: What the Himalayan Bank Cyber Attack Teaches N
 description: What happened, how the money was spread through mule accounts, and five lessons for Nepal's banks.
 date: 2026-12-08
 tags: Banking, Incident response, Nepal
+cover: /blog/himalayan-bank.jpg
+coverAlt: Rs 2.7 Crore Out the Door, next to an open padlock marked Rs
 source: https://www.linkedin.com/pulse/rs-27-crore-out-door-what-himalayan-bank-cyber-attack-abinesh-karki-yrvwe/
 ---
 

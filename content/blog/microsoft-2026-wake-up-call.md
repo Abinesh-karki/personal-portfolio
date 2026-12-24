@@ -3,6 +3,8 @@ title: Microsoft’s 2026 Wake Up Call: Trust, Resilience, and the Cloud
 description: Two big Microsoft events from 2026, a vendor compromise and an outage, and the lessons organizations can take from them.
 date: 2026-11-23
 tags: Cloud security, Microsoft 365, Third-party risk
+cover: /blog/microsoft-2026.jpg
+coverAlt: Cloud security illustration with risks, threats and challenges
 source: https://www.linkedin.com/pulse/microsofts-2026-wake-up-call-trust-resilience-cloud-abinesh-karki-xqooc/
 ---
 

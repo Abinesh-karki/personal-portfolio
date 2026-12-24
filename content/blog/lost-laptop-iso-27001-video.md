@@ -3,6 +3,8 @@ title: Nima got off the bus. His laptop didn't.
 description: A one-minute video story that explains ISO 27001 without the jargon.
 date: 2026-12-23
 tags: ISO/IEC 27001, ISMS, Video
+cover: /blog/lost-laptop.jpg
+coverAlt: Nima waves in front of a bus window, with a work laptop in the foreground
 source: https://www.linkedin.com/feed/update/urn:li:activity:7541421772689231872/
 video: https://www.linkedin.com/embed/feed/update/urn:li:activity:7541421772689231872?compact=1
 ---

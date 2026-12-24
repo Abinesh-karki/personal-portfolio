@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
-import { blog, loadPosts, postFile, type Post } from './blog.ts';
+import { blog, escapeHtml, loadPosts, postFile, type Post } from './blog.ts';
 import { githubProjects } from './github-projects.ts';
 import { buildProgress } from './build-progress.ts';
 
@@ -25,7 +25,7 @@ const partial = (name: string): string => readFileSync(resolve(import.meta.dirna
 
 // Inserts the shared head tags, header and footer, marks the current page in
 // the menu and links to the next page.
-function sharedLayout(): Plugin {
+function sharedLayout(posts: Post[]): Plugin {
   return {
     name: 'shared-layout',
     transformIndexHtml: {
@@ -34,11 +34,16 @@ function sharedLayout(): Plugin {
         const path = context.path.replace(/index\.html$/, '');
         const section = path.split('/')[1];
         const isPost = section === 'blog' && path !== '/blog/';
+        const post = posts.find(({ slug }) => path === `/blog/${slug}/`);
         const values: Record<string, string> = {
           url: SITE + path,
           type: path === '/' ? 'profile' : isPost ? 'article' : 'website',
           title: html.match(/<title>(.*?)<\/title>/)?.[1] ?? '',
           description: html.match(/<meta name="description" content="(.*?)">/)?.[1] ?? '',
+          image: `${SITE}${post?.cover || '/og-mountain.jpg'}`,
+          imageWidth: post?.cover ? '948' : '1200',
+          imageHeight: post?.cover ? '533' : '630',
+          imageAlt: post?.cover ? escapeHtml(post.coverAlt) : 'Abinesh Karki on a mountain trail in the Himalaya',
         };
         const head = partial('head').replace(/\{\{(\w+)\}\}/g, (_, key: string) => values[key]);
         let header = partial('header');
@@ -85,7 +90,7 @@ export default defineConfig(({ command }) => {
   const posts = loadPosts(command === 'serve' || process.env.SHOW_DRAFTS === '1');
   return {
     appType: 'mpa',
-    plugins: [sharedLayout(), blog(posts), githubProjects(), buildProgress(), sitemap(posts)],
+    plugins: [sharedLayout(posts), blog(posts), githubProjects(), buildProgress(), sitemap(posts)],
     build: {
       rolldownOptions: {
         input: {

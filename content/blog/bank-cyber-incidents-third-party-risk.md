@@ -3,6 +3,8 @@ title: Bank Cyber Incidents Doubled in 2026. The Weak Point May Be Outside the B
 description: What the European Central Bank’s 2026 incident numbers say about third-party risk, and the lesson for banking in Nepal.
 date: 2026-12-23
 tags: Third-party risk, Banking, Nepal
+cover: /blog/bank-cyber-incidents.jpg
+coverAlt: Chart: bank cyber incidents reported to the European Central Bank rose from 45 in 2025 to 90 in 2026
 source: https://www.linkedin.com/pulse/bank-cyber-incidents-doubled-2026-weak-point-may-outside-karki-ajx0c/
 ---
 

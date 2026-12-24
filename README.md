@@ -21,6 +21,12 @@ Old links such as `/#skills` and `/portfolio/` forward to the matching page.
 
 ## Write a blog post
 
+The easy way is the [Publish a blog post](https://github.com/Abinesh-karki/personal-portfolio/issues/new?template=blog-post.yml) form. Paste in an article from LinkedIn (or a new one), press **Create**, and `.github/workflows/blog-post.yml` adds the post and its pictures and publishes the site. A comment on the issue gives the address, or says what went wrong. Editing the issue updates the post. Only issues opened by the repository owner are published.
+
+To take a post down, delete its file from `content/blog/`.
+
+### Write the file yourself
+
 Add a Markdown file to `content/blog/`. The file name becomes the address, so `my-post.md` is served at `/blog/my-post/`. Start it with:
 
 ```text
@@ -75,7 +81,8 @@ src/partials/            Shared head tags, header, footer and security work card
 public/                  Images, CNAME and robots.txt
 blog.ts                  Turns the Markdown posts into pages
 vite.config.ts           Page list, shared layout and sitemap.xml
-.github/workflows/       GitHub Pages deploy workflow
+scripts/publish-post.ts  Turns a blog form issue into a post
+.github/                 Blog form, and the publish and deploy workflows
 ```
 
 The hero photo is `public/abinesh-karki-mountain.webp`, the About photo is `public/about.webp`, and the link preview image is `public/og-mountain.jpg` (1200×630). Skill logos are from [Simple Icons](https://simpleicons.org/) (CC0).

@@ -26,7 +26,7 @@ Vendor access should be reviewed just as employee access is.
 
 ## When the service itself fails
 
-A separate event soon tested Microsoft's resilience. On November 12, a long-dormant software defect in networking gateway servers caused a huge outage across Microsoft 365 services. Microsoft traced it to a code change made in July, combined with reduced gateway capacity. As the servers restarted, waves of reconnection requests piled up and slowed the recovery. Microsoft said the outage was not caused by a cyber attack.
+A separate event soon tested Microsoft's resilience. On November 12, a long-dormant software defect in networking gateway servers caused a huge outage across Microsoft 365 services. Microsoft traced it to a code change made in July, combined with reduced gateway capacity. As the servers restarted, waves of reconnection requests piled up and slowed the recovery.
 
 The response focused on stabilizing the service. Microsoft extended email delivery timeouts so that delayed messages had more time to arrive, disabled some automated traffic routing to give the gateway servers time to recover, and deployed a code fix.
 

@@ -175,7 +175,7 @@ function card(repo: Repo): string {
             </article>`;
 }
 
-// Replaces <!-- github-projects --> in index.html with one card per repo.
+// Replaces <!-- github-projects --> in projects/index.html with one card per repo.
 export function githubProjects(): Plugin {
   let cached: Promise<string> | undefined;
   return {

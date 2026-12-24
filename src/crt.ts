@@ -26,7 +26,9 @@ export function initCrt(): void {
     };
   });
   // Security work cards (audit, Secure Bank, event log, cipher) are channels too.
-  for (const card of document.querySelectorAll<HTMLElement>('#security-work .work-card')) {
+  // They live on their own page, so the Projects page carries a copy in a <template>.
+  const extra = document.querySelector<HTMLTemplateElement>('#tv-extra');
+  for (const card of extra?.content.querySelectorAll<HTMLElement>('.work-card') ?? []) {
     const link = card.querySelector<HTMLAnchorElement>('a.work-link');
     channels.push({
       title: card.querySelector('h3')?.textContent?.trim() ?? 'Untitled',

@@ -4,17 +4,36 @@ My personal portfolio website, live at **[abineshkarki.com.np](https://abineshka
 
 It introduces who I am, the work I've done and the projects I've built, and gives an easy way to get in touch.
 
-## Sections
+## Pages
 
-The site is one scrolling page. The menu jumps to each section:
+Each page has its own address, title and description:
 
-- **Home**: intro and social links
-- **About me**
-- **Experience**: work experience
-- **Skills**: languages, tools and technologies
-- **Working on**: what I'm building right now
-- **Projects**: selected projects with links to their code
-- **Contact**: ways to reach me
+- **Home** (`/`): intro, about me, links to every page and the latest blog posts
+- **Experience** (`/experience/`)
+- **Kagajapatra** (`/kagajapatra/`): my main project
+- **Security work** (`/security-work/`)
+- **Projects** (`/projects/`): projects with links to their code
+- **Skills** (`/skills/`): skills and certifications
+- **Blog** (`/blog/`)
+- **Contact** (`/contact/`)
+
+Old links such as `/#skills` and `/portfolio/` forward to the matching page.
+
+## Write a blog post
+
+Add a Markdown file to `content/blog/`. The file name becomes the address, so `my-post.md` is served at `/blog/my-post/`. Start it with:
+
+```text
+---
+title: Post title
+description: One sentence for Google and link previews
+date: 2026-12-24
+tags: ISO 27001, Audit
+draft: true
+---
+```
+
+A post with `draft: true` shows only in `npm run dev`. Remove that line to publish it. The blog page, home page and sitemap update by themselves.
 
 ## Tech stack
 
@@ -22,7 +41,7 @@ The site is one scrolling page. The menu jumps to each section:
 - **Vite** for development and the build
 - **GitHub Pages** for hosting, deployed by GitHub Actions on every push to `main`
 - **Cloudflare DNS** for the custom domain, with HTTPS enforced
-- SEO basics: meta and Open Graph tags, JSON-LD, `sitemap.xml` and `robots.txt`
+- SEO basics: meta and Open Graph tags, JSON-LD, a generated `sitemap.xml` and `robots.txt`
 
 ## Run it locally
 
@@ -40,14 +59,17 @@ Build the production files into `dist/` with `npm run build`, and preview that b
 ## Project structure
 
 ```text
-index.html               The whole site (all sections)
+index.html               Home page
+experience/, kagajapatra/, security-work/, projects/,
+skills/, blog/, contact/ One index.html per page
+portfolio/               Redirect from an old address
+content/blog/            Blog posts in Markdown
 src/main.ts              Page script
 src/styles.css           All styles
-src/partials/            Shared header and footer, inserted at build time
-experience/, skills/,    Small redirect pages so old links land on
-portfolio/, contact/     the matching section
-public/                  Images, CNAME, sitemap.xml and robots.txt
-vite.config.ts           Build inputs and the partials plugin
+src/partials/            Shared head tags, header, footer and security work cards
+public/                  Images, CNAME and robots.txt
+blog.ts                  Turns the Markdown posts into pages
+vite.config.ts           Page list, shared layout and sitemap.xml
 .github/workflows/       GitHub Pages deploy workflow
 ```
 
@@ -78,7 +100,7 @@ A private repo's card shows its description, language and Live link, plus a "Pri
 
 ## Automatic progress bars
 
-A progress bar can follow a checklist in another repo (`build-progress.ts`). In `index.html` the bar sets `data-progress-repo="owner/repo"` and `data-progress-path="PROGRESS.md"`. At each build the file's Markdown checkboxes are counted (`- [x]` done, `- [ ]` open) and the bar shows the share that is done. If the file can't be read, the bar keeps the percentage written in `index.html` (the app card starts at 60%).
+A progress bar can follow a checklist in another repo (`build-progress.ts`). In `kagajapatra/index.html` the bar sets `data-progress-repo="owner/repo"` and `data-progress-path="PROGRESS.md"`. At each build the file's Markdown checkboxes are counted (`- [x]` done, `- [ ]` open) and the bar shows the share that is done. If the file can't be read, the bar keeps the percentage written in that page (the app card starts at 60%).
 
 For a private repo, add a secret `PROGRESS_TOKEN`: a fine-grained token with access to only that repo and **Contents: Read-only**.
 

@@ -1,11 +1,11 @@
 // Works out a progress bar's percentage at build time from a checklist file in
 // a GitHub repo, so the number follows the real work without editing this site.
 //
-// In index.html a bar opts in with:
+// In kagajapatra/index.html a bar opts in with:
 //   <div class="progress" data-progress-repo="owner/repo" data-progress-path="PROGRESS.md" style="--value: 60%">
 // The file's Markdown checkboxes are counted: "- [x]" is done, "- [ ]" is open.
 // The bar shows done / total. If the file can't be read (no token, no repo set,
-// no checkboxes), the bar keeps the value written in index.html.
+// no checkboxes), the bar keeps the value written in the page.
 // Private repos need a PROGRESS_TOKEN (or PORTFOLIO_TOKEN) secret with Contents: Read-only.
 import type { Plugin } from 'vite';
 
@@ -37,7 +37,7 @@ async function fill(repo: string, path: string, inner: string): Promise<string |
       .replace(/aria-valuenow="\d+"/, `aria-valuenow="${value}"`)
       .replace(/(<p class="progress-label">)[^<]*/, `$1Progress: ${value}% complete (${done} of ${total} tasks)`)}`;
   } catch (error) {
-    console.warn(`[build-progress] Keeping the value in index.html: ${(error as Error).message}`);
+    console.warn(`[build-progress] Keeping the value written in the page: ${(error as Error).message}`);
     return undefined;
   }
 }

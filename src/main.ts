@@ -5,9 +5,21 @@ import { initConsole } from './console';
 initCrt();
 initConsole();
 
-// Solid header once the page scrolls past the top
+// The site was one page before: send old section links to the page they moved to
+const moved: Record<string, string> = {
+  '#experience': '/experience/',
+  '#working-on': '/kagajapatra/',
+  '#security-work': '/security-work/',
+  '#projects': '/projects/',
+  '#skills': '/skills/',
+  '#contact': '/contact/',
+};
+if (location.pathname === '/' && moved[location.hash]) location.replace(moved[location.hash]);
+
+// On the home page the header turns solid once the page scrolls past the hero's
+// top. Other pages have a solid header from the start.
 const header = document.querySelector<HTMLElement>('.site-header');
-if (header) {
+if (header && !document.body.classList.contains('subpage')) {
   const onScroll = (): void => {
     header.classList.toggle('scrolled', window.scrollY > 40);
   };
@@ -32,29 +44,7 @@ if (toggle && nav) {
   });
 }
 
-// Highlight the nav link of the section in view
-const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('#main-nav a[href^="#"]')];
-const sections = navLinks
-  .map((link) => document.getElementById(link.hash.slice(1)))
-  .filter((section): section is HTMLElement => section !== null);
-
-if ('IntersectionObserver' in window && sections.length) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        navLinks.forEach((link) => {
-          if (link.hash === `#${entry.target.id}`) link.setAttribute('aria-current', 'true');
-          else link.removeAttribute('aria-current');
-        });
-      });
-    },
-    { rootMargin: '-45% 0px -50% 0px' },
-  );
-  sections.forEach((section) => observer.observe(section));
-}
-
-// Kagajapatra consent demo in the Working on card
+// Kagajapatra consent demo
 const vault = document.querySelector<HTMLElement>('.build-card .vault-window');
 if (vault) {
   const result = vault.querySelector<HTMLElement>('.access-result');

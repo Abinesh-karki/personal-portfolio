@@ -73,6 +73,13 @@ const byline = (post: Post): string =>
 const cover = (post: Post, attributes: string): string =>
   post.cover ? `<img src="${escapeHtml(post.cover)}" alt="${escapeHtml(post.coverAlt)}" width="948" height="533" ${attributes}>` : '';
 
+// LinkedIn's player sits on top of a picture that links to the post. Browsers
+// that block LinkedIn embeds (Brave does) hide the player, which leaves the picture.
+const video = (post: Post): string => `<div class="post-video">
+            <a href="${escapeHtml(post.source || post.video)}" target="_blank" rel="noopener noreferrer" aria-label="Watch the video on LinkedIn">${cover({ ...post, coverAlt: '' }, '')}<span>Watch on LinkedIn</span></a>
+            <iframe src="${escapeHtml(post.video)}" title="Video: ${escapeHtml(post.title)}" allowfullscreen></iframe>
+          </div>`;
+
 const postCard = (post: Post): string => `<article class="post-card">
               ${cover({ ...post, coverAlt: '' }, 'class="post-thumb" loading="lazy"')}
               <div>
@@ -118,7 +125,7 @@ function postPage(post: Post): string {
             ${post.tags.length ? `<ul class="post-tags">${post.tags.map((tag) => `<li>${escapeHtml(tag)}</li>`).join('')}</ul>` : ''}
           </header>
           ${post.video ? '' : cover(post, 'class="post-cover"')}
-          <div class="post-body">${post.video ? `<iframe class="post-video" src="${escapeHtml(post.video)}" title="Video: ${escapeHtml(post.title)}" loading="lazy" allowfullscreen></iframe>` : ''}${post.html}</div>
+          <div class="post-body">${post.video ? video(post) : ''}${post.html}</div>
           ${post.source ? `<p class="post-source">First published on <a href="${escapeHtml(post.source)}" target="_blank" rel="noopener noreferrer">${/^https:\/\/www\.linkedin\.com\//.test(post.source) ? 'LinkedIn' : escapeHtml(new URL(post.source).hostname)}</a>.</p>` : ''}
         </div>
       </article>
